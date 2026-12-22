@@ -166,6 +166,8 @@ Each point was checked by running the code of this repository; the scripts are n
 There is no repository-wide seal. What exists is the run contract: each run directory carries a `manifest.json` and, once it holds artifacts, a `checksums.sha256`, and the
 frozen result is one file with a recorded digest.
 
+Provenance here is by run, not by repository: the checksums below are the whole of it. Three commits on `main` are not signed (`fd7cebd`, `ff46411`, `1e7d409`, all from before the README rewrite); they cannot be signed without rewriting the history, so they stay as they are.
+
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736
 cd runs/<RUN_ID> && shasum -a 256 -c checksums.sha256

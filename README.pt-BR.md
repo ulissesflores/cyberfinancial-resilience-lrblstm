@@ -166,6 +166,8 @@ Cada ponto foi conferido executando o código deste repositório; os scripts nã
 Não há selo para o repositório inteiro. O que existe é o contrato de execução: cada pasta de execução traz um `manifest.json` e, quando tem artefatos, um `checksums.sha256`, e o
 resultado congelado é um arquivo com hash registrado.
 
+A proveniência aqui é por execução, não por repositório: os checksums abaixo são tudo o que existe. Três commits da `main` não são assinados (`fd7cebd`, `ff46411`, `1e7d409`, todos anteriores à reescrita do README); não dá para assiná-los sem reescrever o histórico, então ficam como estão.
+
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736
 cd runs/<RUN_ID> && shasum -a 256 -c checksums.sha256

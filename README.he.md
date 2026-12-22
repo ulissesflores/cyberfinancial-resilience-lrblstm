@@ -201,6 +201,8 @@ diff runs/<RUN_ID>/results.json results/ablation-seed42.json   # lists the squar
 
 </div>
 
+המקוריות כאן היא לפי הרצה, לא לפי מאגר: סכומי הביקורת שלמטה הם כל מה שיש. שלושה קומיטים ב-`main` אינם חתומים (`fd7cebd`, `ff46411`, `1e7d409`, כולם לפני כתיבת ה-README מחדש); אי אפשר לחתום עליהם בלי לשכתב את ההיסטוריה, ולכן הם נשארים כפי שהם.
+
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736
 cd runs/<RUN_ID> && shasum -a 256 -c checksums.sha256
