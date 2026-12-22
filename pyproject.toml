@@ -1,6 +1,6 @@
 [project]
 name = "cyberfinancial-resilience-lrblstm"
-version = "0.1.0"
+version = "0.1.1"
 requires-python = ">=3.11"
 description = "Audit-grade, reproducible research code for Cyber-Financial Resilience via Little’s Law + Bayesian LSTM (LR-BLSTM)."
 readme = "README.md"
