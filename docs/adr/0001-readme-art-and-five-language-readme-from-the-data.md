@@ -24,9 +24,11 @@ test can lock.
 ## Decision
 
 1. One run of `scripts/train_lr_blstm.py` with the default arguments is frozen as `results/ablation-seed42.json` (the
-   `results.json` of the run, unchanged). It was produced in the environment of `requirements.lock.txt` (Python 3.12, torch 2.12.0,
-   NumPy 2.1.3, CPU, macOS arm64); a second run gave the same bytes. With torch 2.16.0 the index and the calibration errors are
-   the same and the squared-error ratios differ from the sixth significant figure. Its SHA-256 is printed in the five READMEs.
+   `results.json` of the run, unchanged). It was produced in the environment of the lock at commit `ce198b1` (Python 3.12, torch 2.12.0,
+   NumPy 2.1.3, CPU, macOS arm64); a second run gave the same bytes. `requirements.lock.txt` now pins torch 2.16.0 (commit
+   `96282cb`): with it the index, the calibration errors and the winners are the same, and the squared errors and their ratios
+   differ from the sixth significant figure, so a run on today's lock does not reproduce the file byte for byte. The README says so,
+   and a test compares the torch version each README cites with the lock. Its SHA-256 is printed in the five READMEs.
 2. The banner, the four finding cards and the bar chart are drawn by `assets/brand/make_brand.py`, which reads that file and
    `configs/data.yaml`, in five languages and two themes, and writes `assets/brand/facts.json`. Every card states its unit; nothing
    exploratory is a headline.

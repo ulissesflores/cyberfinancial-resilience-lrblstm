@@ -84,7 +84,7 @@ No stress-propagation analysis is implemented.
 | Phase 2 (frozen result) | simulator of 6,000 steps, four models (A to D), 12 epochs, window of 48 steps, 30 dropout samples at inference, Little penalty weight 0.5, seed 42 |
 | Market data in the repository | none |
 | Tests | 13 (`pytest -q tests`), plus the README tests in `tests_readme/` |
-| Environment | Python 3.11 or newer; the full set is `requirements.lock.txt` (torch 2.12.0, NumPy 2.1.3) |
+| Environment | Python 3.11 or newer; the full set is `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
 
 ## Quick start
 
@@ -107,14 +107,15 @@ Expected output (the run identifier is the UTC time of the run):
 Compare with the frozen result, and run the tests:
 
 ```bash
-diff runs/<RUN_ID>/results.json results/ablation-seed42.json && echo identical
+diff runs/<RUN_ID>/results.json results/ablation-seed42.json   # lists the squared-error numbers that move (see below)
 .venv/bin/python -m pytest -q tests                     # 13 tests
 .venv/bin/python -I -m unittest discover -s tests_readme   # the README numbers
 ```
 
-The frozen file was produced with Python 3.12, torch 2.12.0 and NumPy 2.1.3 on CPU (macOS, arm64); two runs gave the same bytes. With torch 2.16.0
-the Resilience Index and the calibration errors are the same, the squared-error ratios differ only from the sixth significant figure, and the winners are the
-same; on other platforms, expect that kind of difference rather than `identical`. The Phase 1 collection needs the live exchange API and is not part of the quick start; see [`docs/en/reproducibility.md`](docs/en/reproducibility.md).
+The frozen file was produced with Python 3.12, torch 2.12.0 and NumPy 2.1.3 on CPU (macOS, arm64), the environment of the lock at commit `ce198b1`; two runs gave the same bytes.
+`requirements.lock.txt` now pins torch 2.16.0 (commit `96282cb`), and with it the run does not reproduce the frozen file byte for byte: the Resilience Index, the calibration errors
+and the winners are the same, and only the squared errors and their ratios change, from the sixth significant figure (checked on macOS, arm64). So the `diff` above lists those lines instead of
+printing nothing; on other platforms, expect that kind of difference as well. The Phase 1 collection needs the live exchange API and is not part of the quick start; see [`docs/en/reproducibility.md`](docs/en/reproducibility.md).
 
 ## Results
 
@@ -156,7 +157,7 @@ Each point was checked by running the code of this repository; the scripts are n
 |---|---|
 | The numbers of [`results/ablation-seed42.json`](results/ablation-seed42.json) are the ones the pictures and the five READMEs print; tests lock them | That they hold for another seed, another shock schedule or real markets: one seed, one run |
 | In the calm regime the simulator satisfies Little's Law by construction; the simulator is deterministic for a fixed seed | That Little's Law holds in real crypto markets: the Phase 1 variables are proxies, not queue measurements |
-| With the locked environment the run reproduces the frozen file byte for byte (two runs) | Byte equality on other platforms or torch versions: torch 2.16.0 changed the squared-error ratios from the sixth significant figure, with the same winners |
+| With the environment of the lock at commit `ce198b1` (torch 2.12.0) the run reproduced the frozen file byte for byte (two runs) | Byte equality with today's lock (torch 2.16.0) or on other platforms: with torch 2.16.0 the squared errors and their ratios change from the sixth significant figure, with the same winners |
 | The hypothesis written in the code (D lowest degradation and highest index) is not confirmed on this run | That the LR-BLSTM idea fails: this is a small simulator with one configuration and a recovery criterion that is vacuous by construction |
 | The Phase 1 collection defaults to BTC/USDT, 1-minute bars, 90 days of OHLCV and, only with `--with_trades`, 14 days of trades (the numbers are the defaults of `collect_data.py`, repeated in `configs/data.yaml`) | Any market finding: no Phase 1 run is versioned here, and none was run for this README |
 

@@ -84,7 +84,7 @@ imprimem. Nenhuma análise de propagação de estresse está implementada.
 | Fase 2 (resultado congelado) | simulador de 6.000 passos, quatro modelos (A a D), 12 épocas, janela de 48 passos, 30 amostras de dropout na inferência, peso da penalidade de Little 0,5, semente 42 |
 | Dados de mercado no repositório | nenhum |
 | Testes | 13 (`pytest -q tests`), mais os testes do README em `tests_readme/` |
-| Ambiente | Python 3.11 ou mais novo; o conjunto completo é `requirements.lock.txt` (torch 2.12.0, NumPy 2.1.3) |
+| Ambiente | Python 3.11 ou mais novo; o conjunto completo é `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
 
 ## Início rápido
 
@@ -107,14 +107,15 @@ Saída esperada (o identificador da execução é o horário UTC dela):
 Compare com o resultado congelado e rode os testes:
 
 ```bash
-diff runs/<RUN_ID>/results.json results/ablation-seed42.json && echo identical
+diff runs/<RUN_ID>/results.json results/ablation-seed42.json   # lists the squared-error numbers that move (see below)
 .venv/bin/python -m pytest -q tests                     # 13 testes
 .venv/bin/python -I -m unittest discover -s tests_readme   # os números do README
 ```
 
-O arquivo congelado foi produzido com Python 3.12, torch 2.12.0 e NumPy 2.1.3 em CPU (macOS, arm64); duas execuções deram os mesmos bytes. Com o torch 2.16.0
-o Índice de Resiliência e os erros de calibração são os mesmos, as razões de erro quadrático diferem só a partir do sexto algarismo significativo e os vencedores são os
-mesmos; em outras plataformas, espere esse tipo de diferença em vez de `identical`. A coleta da Fase 1 precisa da API ao vivo da bolsa e não faz parte do início rápido; veja [`docs/pt-BR/reproducibility.md`](docs/pt-BR/reproducibility.md).
+O arquivo congelado foi produzido com Python 3.12, torch 2.12.0 e NumPy 2.1.3 em CPU (macOS, arm64), o ambiente do lock do commit `ce198b1`; duas execuções deram os mesmos bytes.
+O `requirements.lock.txt` agora fixa o torch 2.16.0 (commit `96282cb`) e, com ele, a execução não reproduz o arquivo congelado byte a byte: o Índice de Resiliência, os erros de calibração
+e os vencedores são os mesmos, e só mudam os erros quadráticos e suas razões, a partir do sexto algarismo significativo (conferido em macOS, arm64). Por isso o `diff` acima lista essas linhas em vez de
+não imprimir nada; em outras plataformas, espere esse tipo de diferença também. A coleta da Fase 1 precisa da API ao vivo da bolsa e não faz parte do início rápido; veja [`docs/pt-BR/reproducibility.md`](docs/pt-BR/reproducibility.md).
 
 ## Resultados
 
@@ -156,7 +157,7 @@ Cada ponto foi conferido executando o código deste repositório; os scripts nã
 |---|---|
 | Os números de [`results/ablation-seed42.json`](results/ablation-seed42.json) são os que as imagens e os cinco READMEs imprimem; testes os travam | Que valham para outra semente, outro calendário de choques ou mercados reais: uma semente, uma execução |
 | No regime calmo o simulador satisfaz a Lei de Little por construção; o simulador é determinístico para uma semente fixa | Que a Lei de Little valha em mercados cripto reais: as variáveis da Fase 1 são proxies, não medidas de fila |
-| Com o ambiente travado, a execução reproduz o arquivo congelado byte a byte (duas execuções) | Igualdade byte a byte em outras plataformas ou versões do torch: o torch 2.16.0 mudou as razões de erro quadrático a partir do sexto algarismo significativo, com os mesmos vencedores |
+| Com o ambiente do lock do commit `ce198b1` (torch 2.12.0), a execução reproduziu o arquivo congelado byte a byte (duas execuções) | Igualdade byte a byte com o lock de hoje (torch 2.16.0) ou em outras plataformas: com o torch 2.16.0 os erros quadráticos e suas razões mudam a partir do sexto algarismo significativo, com os mesmos vencedores |
 | A hipótese escrita no código (D com a menor degradação e o maior índice) não se confirma nesta execução | Que a ideia da LR-BLSTM falhe: é um simulador pequeno, com uma configuração e um critério de recuperação vazio por construção |
 | A coleta da Fase 1 usa por padrão BTC/USDT, barras de 1 minuto, 90 dias de OHLCV e, só com `--with_trades`, 14 dias de negociações (os números são os padrões de `collect_data.py`, repetidos em `configs/data.yaml`) | Qualquer achado de mercado: nenhuma execução da Fase 1 está versionada aqui, e nenhuma foi executada para este README |
 

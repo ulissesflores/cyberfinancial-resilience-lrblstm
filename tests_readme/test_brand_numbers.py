@@ -323,6 +323,23 @@ class TestReadmes(unittest.TestCase):
             texto = (RAIZ / nome).read_text(encoding="utf-8")
             self.assertIn(f"-{n}_passing-", texto, nome)
 
+    def test_versao_do_torch_citada_e_a_do_lock(self) -> None:
+        """Each README cites the lock's torch; an older torch only next to its commit."""
+        lock = (RAIZ / "requirements.lock.txt").read_text(encoding="utf-8")
+        versao = re.search(r"^torch==(\S+)$", lock, re.M)
+        self.assertIsNotNone(versao, "requirements.lock.txt pins no torch")
+        atual = versao.group(1)
+        for nome in LANGS.values():
+            texto = (RAIZ / nome).read_text(encoding="utf-8")
+            self.assertNotIn("echo identical", texto, nome)
+            self.assertIn(f"`requirements.lock.txt` (torch {atual},", texto, nome)
+            for linha in texto.splitlines():
+                for citada in re.findall(r"torch (\d+\.\d+\.\d+)", linha):
+                    if citada != atual:
+                        self.assertIn(
+                            "ce198b1", linha, f"{nome}: torch {citada} without its commit"
+                        )
+
     def test_alt_das_figuras_e_o_titulo_do_svg(self) -> None:
         """The alt text of each picture is the title of its SVG."""
         for lang, nome in LANGS.items():
