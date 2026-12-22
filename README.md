@@ -1,5 +1,7 @@
 # Cyber-Financial Resilience (LR-BLSTM)
 
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18558/badge)](https://www.bestpractices.dev/projects/18558)
+
 Reproducible research software for studying cyber-financial resilience in crypto markets using high-frequency public data, Little's Law-inspired observability proxies, and a roadmap toward Bayesian sequence modeling.
 
 This repository is designed as an audit-grade scientific artifact. Phase 1 is complete and focuses on data collection, exploratory analysis, and reproducible run management. Later phases extend the project toward Bayesian LSTM modeling and resilience-oriented inference under market stress and non-stationarity.
