@@ -166,6 +166,8 @@ Ogni punto è stato verificato eseguendo il codice di questo repository; gli scr
 Non esiste un sigillo per l'intero repository. Esiste il contratto di esecuzione: ogni cartella di esecuzione contiene un `manifest.json` e, quando ha artefatti, un `checksums.sha256`, e il
 risultato congelato è un solo file con impronta registrata.
 
+La provenienza qui è per esecuzione, non per repository: i checksum qui sotto sono tutto ciò che c'è. Tre commit su `main` non sono firmati (`fd7cebd`, `ff46411`, `1e7d409`, tutti precedenti alla riscrittura del README); non si possono firmare senza riscrivere la storia, quindi restano così.
+
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736
 cd runs/<RUN_ID> && shasum -a 256 -c checksums.sha256
