@@ -1,0 +1,31 @@
+{
+  "title": "Cyber-Financial Resilience via Little’s Law and Bayesian LSTM (LR-BLSTM)",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "Apache-2.0",
+  "version": "0.1.1",
+  "creators": [
+    {
+      "name": "Flores, Carlos Ulisses",
+      "orcid": "0000-0002-6034-7765",
+      "affiliation": "Codex Hash Research Laboratory"
+    }
+  ],
+  "keywords": [
+    "Little’s Law",
+    "Queueing Theory",
+    "Bayesian Deep Learning",
+    "LSTM",
+    "Market Microstructure",
+    "Cyber Resilience",
+    "Financial Resilience"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://ulissesflores.com/research/2025-little-law-resilience",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Code is licensed Apache-2.0; documentation is CC BY 4.0 (see LICENSES/ and NOTICE)."
+}

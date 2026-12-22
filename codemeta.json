@@ -1,16 +1,21 @@
 {
   "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
   "@type": "SoftwareSourceCode",
-  "name": "Cyber-Financial Resilience via Little’s Law + Bayesian LSTM (LR-BLSTM)",
+  "name": "Cyber-Financial Resilience via Little’s Law and Bayesian LSTM (LR-BLSTM)",
   "description": "Reproducible scientific pipeline for cyber-financial resilience modeling using Little’s Law as a flow invariant and Bayesian LSTM networks.",
   "codeRepository": "https://github.com/ulissesflores/cyberfinancial-resilience-lrblstm",
   "license": "https://spdx.org/licenses/Apache-2.0",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": [
     {
       "@type": "Person",
+      "@id": "https://orcid.org/0000-0002-6034-7765",
       "givenName": "Carlos Ulisses",
-      "familyName": "Flores"
+      "familyName": "Flores",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Codex Hash Research Laboratory"
+      }
     }
   ],
   "keywords": [
@@ -22,5 +27,6 @@
   ],
   "relatedLink": [
     "https://ulissesflores.com/research/2025-little-law-resilience"
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.18275035"
 }

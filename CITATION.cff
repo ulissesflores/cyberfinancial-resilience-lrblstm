@@ -4,12 +4,14 @@ title: "Cyber-Financial Resilience via Little’s Law and Bayesian LSTM (LR-BLST
 type: software
 version: 0.1.1
 doi: 10.5281/zenodo.18275035
-url: "https://doi.org/10.5281/zenodo.18275035"
 date-released: 2026-01-16
 authors:
   - family-names: Flores
     given-names: Carlos Ulisses
-    affiliation: "Codex Hash Ltda. (Brazil)"
+    orcid: "https://orcid.org/0000-0002-6034-7765"
+    website: "https://ulissesflores.com"
+    affiliation: "Codex Hash Research Laboratory"
+    country: BR
 repository-code: "https://github.com/ulissesflores/cyberfinancial-resilience-lrblstm"
 url: "https://ulissesflores.com/research/2025-little-law-resilience"
 abstract: >
@@ -31,7 +33,8 @@ preferred-citation:
   authors:
     - family-names: Flores
       given-names: Carlos Ulisses
-      affiliation: "Codex Hash Ltda. (Brazil)"
+      orcid: "https://orcid.org/0000-0002-6034-7765"
+      affiliation: "Codex Hash Research Laboratory"
   title: "Cyber-Financial Resilience via Little’s Law and Bayesian LSTM (LR-BLSTM)"
   version: 0.1.1
   year: 2026

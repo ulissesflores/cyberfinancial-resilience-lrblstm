@@ -1,0 +1,10 @@
+Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+
+Code (scripts/, tests/, configs/ and schema/) is licensed under the Apache License,
+Version 2.0 (LICENSE, LICENSES/Apache-2.0.txt).
+
+Documentation and figures are licensed under Creative Commons Attribution 4.0
+International (LICENSES/CC-BY-4.0.txt).
+
+The market data the scripts collect belongs to its publisher and is not
+redistributed here; each user collects it under the publisher's own terms.
