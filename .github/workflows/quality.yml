@@ -65,3 +65,6 @@ jobs:
 
       - name: Tests
         run: python -m pytest -q
+
+      - name: README art and five-language README match the frozen result
+        run: python -I -m unittest discover -s tests_readme
