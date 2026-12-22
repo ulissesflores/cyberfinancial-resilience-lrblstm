@@ -15,6 +15,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![pruebas: 13](https://img.shields.io/badge/tests-13_passing-0f766e)
 ![datos de la ablación: simulados](https://img.shields.io/badge/datos%20de%20la%20ablaci%C3%B3n-simulados-c2410c)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18558/badge)](https://www.bestpractices.dev/projects/18558)
 
 </div>
 
