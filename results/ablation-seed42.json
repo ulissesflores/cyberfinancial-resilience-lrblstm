@@ -1,0 +1,73 @@
+{
+  "experiment": "LR-BLSTM ablation (Models A-D)",
+  "hypothesis": "Model D (full LR-BLSTM) shows the lowest degradation and the highest Resilience Index under stress.",
+  "parameters": {
+    "seq_len": 48,
+    "epochs": 12,
+    "seed": 42,
+    "n_steps": 6000,
+    "alpha_little": 0.5,
+    "mc_samples": 30,
+    "w_safe": 17.353085316614617,
+    "baseline_served": 40.39954918525698
+  },
+  "sanity": {
+    "little_residual_calm": 5.039635375680973e-15
+  },
+  "models": {
+    "A": {
+      "bayesian": false,
+      "little": false,
+      "mse_calm": 120.369873046875,
+      "mse_shock": 18298804.0,
+      "degradation_ratio": 152021.46132424675,
+      "ece_calm": 0.5,
+      "ece_shock": 0.28797043010752693,
+      "throughput_maintained": 0.6934513263817682,
+      "recovery_time": 0,
+      "resilience_index": 0.6934513263817682
+    },
+    "B": {
+      "bayesian": true,
+      "little": false,
+      "mse_calm": 220.66635131835938,
+      "mse_shock": 20619298.0,
+      "degradation_ratio": 93441.06102634635,
+      "ece_calm": 0.3440960557421924,
+      "ece_shock": 0.49003136200716846,
+      "throughput_maintained": 0.6934513263817682,
+      "recovery_time": 0,
+      "resilience_index": 0.6934513263817682
+    },
+    "C": {
+      "bayesian": false,
+      "little": true,
+      "mse_calm": 133.8653106689453,
+      "mse_shock": 20059718.0,
+      "degradation_ratio": 149850.00893628484,
+      "ece_calm": 0.5,
+      "ece_shock": 0.28750000000000003,
+      "throughput_maintained": 0.6938380881233003,
+      "recovery_time": 0,
+      "resilience_index": 0.6938380881233003
+    },
+    "D": {
+      "bayesian": true,
+      "little": true,
+      "mse_calm": 259.6858215332031,
+      "mse_shock": 19771478.0,
+      "degradation_ratio": 76136.14745413447,
+      "ece_calm": 0.35728505661316406,
+      "ece_shock": 0.471046146953405,
+      "throughput_maintained": 0.6934513263817682,
+      "recovery_time": 0,
+      "resilience_index": 0.6934513263817682
+    }
+  },
+  "winner": {
+    "by_resilience_index": "C",
+    "by_lowest_degradation": "D",
+    "by_calibration_shock": "C",
+    "thesis_confirmed": false
+  }
+}
