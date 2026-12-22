@@ -1,10 +1,15 @@
 Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
 
-Code (scripts/, tests/, configs/ and schema/) is licensed under the Apache License,
-Version 2.0 (LICENSE, LICENSES/Apache-2.0.txt).
+Code (scripts/, tests/, tests_readme/, assets/brand/make_brand.py, configs/ and schema/) is licensed under the
+Apache License, Version 2.0 (LICENSE, LICENSES/Apache-2.0.txt).
 
-Documentation and figures are licensed under Creative Commons Attribution 4.0
+Documentation, figures and the frozen result (README*.md, docs/, the SVG images of assets/brand/ drawn by code,
+results/ablation-seed42.json) are licensed under Creative Commons Attribution 4.0
 International (LICENSES/CC-BY-4.0.txt).
+
+The mark of the Codex Hash Research Laboratory (assets/brand/lab-lockup-light.png, the laboratory's original file, and
+assets/brand/lab-lockup-dark.png, derived from it by assets/brand/make_brand.py --lockup) is all rights reserved and
+outside the licences above.
 
 The market data the scripts collect belongs to its publisher and is not
 redistributed here; each user collects it under the publisher's own terms.
