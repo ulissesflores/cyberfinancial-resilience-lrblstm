@@ -271,7 +271,7 @@ def chart(spec: dict, lang: str, theme: str, facts: dict) -> str:
     dec = ch.get("decimals", 0)
     w = 1280
     top, rh = 96, 52
-    h = top + rh * len(rows) + 70
+    h = top + rh * len(rows) + 90
     vmax = max(abs(v) for _, v, _ in rows)
     lab_w, val_w = 420, 150
     x0 = w - 40 - lab_w if rtl else 40 + lab_w
@@ -310,22 +310,15 @@ def chart(spec: dict, lang: str, theme: str, facts: dict) -> str:
                 )
             body.append(text(40, y + 21, label, c["ink"], 18, 500, "start"))
             body.append(text(x0 + n + 14, y + 22, fmt(v, lang, dec), c["ink"], 19, 700, "start"))
-    foot = ch.get("note", {}).get(lang, "")
-    if foot:
-        body.append(
-            text(
-                w - 40 if rtl else 40,
-                h - 24,
-                foot,
-                c["mute"],
-                15,
-                400,
-                "end" if rtl else "start",
-                rtl,
-            )
-        )
+    legend = T["legend"].format(**spec["vars"](facts, lang))
+    lines = fit(legend, 175, 1) + fit(ch.get("note", {}).get(lang, ""), 175, 1)
+    for i, line in enumerate(lines):
+        y = h - 24 - 23 * (len(lines) - 1 - i)
+        tone = c["ink"] if i < len(lines) - 1 else c["mute"]
+        x, side = (w - 40, "end") if rtl else (40, "start")
+        body.append(text(x, y, line, tone, 15, 400, side, rtl))
     alt = f"{T['chart_title']}: " + "; ".join(f"{a} {fmt(v, lang, dec)}" for a, v, _ in rows)
-    return svg(w, h, alt, body)
+    return svg(w, h, f"{alt}. {legend}", body)
 
 
 def write_all(spec: dict, out: Path, facts: dict) -> list[str]:
@@ -398,6 +391,8 @@ def measure() -> dict:
         "ri_lo": min(ri.values()),
         "ri_hi": max(ri.values()),
         "deg": deg,
+        "mse_calm": {a: models[a]["mse_calm"] for a in ARMS},
+        "mse_shock": {a: models[a]["mse_shock"] for a in ARMS},
         "deg_lo": min(deg.values()),
         "deg_hi": max(deg.values()),
         "deg_lo_arm": min(deg, key=deg.get),
@@ -419,7 +414,10 @@ def _vars(f: dict, lang: str) -> dict:
         "best": f["ri_best"],
         "gap": fmt(f["ri_gap"], lang, 4),
         "deg_lo": fmt(f["deg_lo"], lang, 0),
-        "deg_a": fmt(f["deg"]["A"], lang, 0),
+        "ca": fmt(f["mse_calm"]["A"], lang, 1),
+        "cd": fmt(f["mse_calm"]["D"], lang, 1),
+        "sa": fmt(f["mse_shock"]["A"], lang, 0),
+        "sd": fmt(f["mse_shock"]["D"], lang, 0),
         "ece_a": fmt(f["ece_shock"]["A"], lang, 3),
     }
 
@@ -440,11 +438,12 @@ SPEC = {
             chips="simulated data, not market data  ·  one seed  ·  four models, A to D",
             cards=[
                 "gap in Resilience Index between {best} and the other three, which tie",
-                "squared error under shock over calm for D; plain LSTM (A): {deg_a}x",
+                "squared-error ratio of D, shock over calm: the lowest, from the highest calm error",
                 "models with 0 recovery steps: the criterion always holds by construction",
                 "calibration error (ECE) of D under shock; plain LSTM (A): {ece_a}",
             ],
-            chart_title="Squared error under shock over calm regime, by model (lower is better)",
+            chart_title="Squared error under shock over calm regime, by model",
+            legend="The lowest ratio (D) comes from the highest error in the calm stretch: {cd}, against {ca} for A. Under shock the lowest error is A's: {sa}, against {sd} for D.",
             note="Simulated data, one seed (42), one run; the shocked tail lies outside the calm regime the models were trained on.",
         ),
         "pt-BR": dict(
@@ -453,11 +452,12 @@ SPEC = {
             chips="dados simulados, não de mercado  ·  uma semente  ·  quatro modelos, de A a D",
             cards=[
                 "de diferença no Índice de Resiliência entre {best} e os outros três, que empatam",
-                "razão do erro quadrático de D, choque sobre calmaria; LSTM simples (A): {deg_a}x",
+                "razão de erro de D, choque sobre calmaria: a menor, pelo maior erro na calmaria",
                 "modelos com 0 passos de recuperação: o critério vale por construção",
                 "de erro de calibração (ECE) de D sob choque; LSTM simples (A): {ece_a}",
             ],
-            chart_title="Erro quadrático sob choque sobre o regime calmo, por modelo (menor é melhor)",
+            chart_title="Erro quadrático sob choque sobre o regime calmo, por modelo",
+            legend="A menor razão (D) vem do maior erro na calmaria: {cd}, contra {ca} do A. Sob choque, o menor erro é o do A: {sa}, contra {sd} do D.",
             note="Dados simulados, uma semente (42), uma execução; a cauda com choques fica fora do regime calmo em que os modelos foram treinados.",
         ),
         "es": dict(
@@ -466,11 +466,12 @@ SPEC = {
             chips="datos simulados, no de mercado  ·  una semilla  ·  cuatro modelos, de A a D",
             cards=[
                 "de diferencia en el Índice de Resiliencia entre {best} y los otros tres, que empatan",
-                "de error cuadrático bajo choque sobre calma en D; LSTM simple (A): {deg_a}x",
+                "razón de error de D, choque sobre calma: la menor, por el mayor error en calma",
                 "modelos con 0 pasos de recuperación: el criterio siempre se cumple",
                 "de error de calibración (ECE) de D bajo choque; LSTM simple (A): {ece_a}",
             ],
-            chart_title="Error cuadrático bajo choque sobre el régimen calmo, por modelo (menor es mejor)",
+            chart_title="Error cuadrático bajo choque sobre el régimen calmo, por modelo",
+            legend="La razón más baja (D) viene del mayor error en calma: {cd}, frente a {ca} de A. Bajo choque, el menor error es el de A: {sa}, frente a {sd} de D.",
             note="Datos simulados, una semilla (42), una ejecución; el tramo final con choques queda fuera del régimen calmo con que se entrenaron los modelos.",
         ),
         "it": dict(
@@ -479,11 +480,12 @@ SPEC = {
             chips="dati simulati, non di mercato  ·  un seed  ·  quattro modelli, da A a D",
             cards=[
                 "di scarto nell'Indice di Resilienza tra {best} e gli altri tre, che sono pari",
-                "rapporto tra gli errori quadratici di D, shock/calma; LSTM (A): {deg_a}x",
+                "rapporto d'errore di D, shock su calma: il minore, per il maggior errore in calma",
                 "modelli con 0 passi di recupero: il criterio vale sempre per costruzione",
                 "di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): {ece_a}",
             ],
-            chart_title="Errore quadratico sotto shock rispetto al regime calmo, per modello (meno è meglio)",
+            chart_title="Errore quadratico sotto shock rispetto al regime calmo, per modello",
+            legend="Il rapporto più basso (D) viene dal maggior errore in calma: {cd}, contro {ca} di A. Sotto shock l'errore minore è quello di A: {sa}, contro {sd} di D.",
             note="Dati simulati, un seed (42), un'esecuzione; il tratto finale con shock sta fuori dal regime calmo su cui i modelli sono stati addestrati.",
         ),
         "he": dict(
@@ -492,11 +494,12 @@ SPEC = {
             chips="נתונים מדומים, לא נתוני שוק  ·  זרע אחד  ·  ארבעה מודלים, A עד D",
             cards=[
                 "הפער במדד החוסן בין {best} לשלושת האחרים, ששווים ביניהם",
-                "יחס שגיאה ריבועית בין הלם לשקט ב-D; ב-LSTM הרגיל (A): פי {deg_a}",
+                "יחס השגיאה של D, הלם מול שקט: הנמוך ביותר, בגלל השגיאה הגבוהה ביותר בשקט",
                 "מודלים עם 0 צעדי התאוששות: הקריטריון מתקיים תמיד",
                 "שגיאת כיול (ECE) של D תחת הלם; ב-LSTM הרגיל (A): {ece_a}",
             ],
-            chart_title="שגיאה ריבועית תחת הלם ביחס למשטר השקט, לפי מודל (נמוך יותר טוב יותר)",
+            chart_title="שגיאה ריבועית תחת הלם ביחס למשטר השקט, לפי מודל",
+            legend="היחס הנמוך ביותר (D) נובע מהשגיאה הגבוהה ביותר בקטע השקט: {cd}, לעומת {ca} ב-A. תחת הלם השגיאה הנמוכה ביותר היא של A: {sa}, לעומת {sd} ב-D.",
             note="נתונים מדומים, זרע אחד (42), הרצה אחת; הזנב עם ההלמים נמצא מחוץ למשטר השקט שעליו אומנו המודלים.",
         ),
     },
@@ -556,7 +559,7 @@ SPEC = {
                     "D  ‏בייסיאני + עונש ליטל",
                 ),
                 "value": lambda f: f["deg"]["D"],
-                "tone": "acc",
+                "tone": "flat",
             },
         ],
     },

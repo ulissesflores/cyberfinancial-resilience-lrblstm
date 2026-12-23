@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x rapporto tra gli errori quadratici di D, shock/calma; LSTM (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x rapporto d'errore di D, shock su calma: il minore, per il maggior errore in calma; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 La pagina di ricerca citata in [`CITATION.cff`](CITATION.cff) è in portoghese (le pagine delle altre lingue portano il titolo tradotto sopra il testo in
@@ -58,7 +58,7 @@ riportano. Non è implementata alcuna analisi di propagazione dello stress.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-it-dark.svg">
-  <img alt="Errore quadratico sotto shock rispetto al regime calmo, per modello (meno è meglio): A  LSTM semplice 152.021; B  Bayesiana (MC-dropout) 93.441; C  Penalità di Little 149.850; D  Bayesiana + penalità di Little 76.136" src="assets/brand/chart-it-light.svg" width="100%">
+  <img alt="Errore quadratico sotto shock rispetto al regime calmo, per modello: A  LSTM semplice 152.021; B  Bayesiana (MC-dropout) 93.441; C  Penalità di Little 149.850; D  Bayesiana + penalità di Little 76.136. Il rapporto più basso (D) viene dal maggior errore in calma: 259,7, contro 120,4 di A. Sotto shock l'errore minore è quello di A: 18.298.804, contro 19.771.478 di D." src="assets/brand/chart-it-light.svg" width="100%">
 </picture>
 
 ## Guardalo in azione
@@ -133,7 +133,7 @@ lascia un arretrato che il tasso di servizio non riesce a smaltire prima che la 
 dall'errore di addestramento di quel modello sul tratto calmo, quindi un rapporto minore non è una previsione migliore. Leggi la tabella come "A, B e D sono pari sull'indice e C è 0,0004 sopra; D ha il rapporto minore; i due bracci bayesiani hanno l'ECE più alto", su questo
 simulatore e con questo seed.
 
-In valori assoluti, l'errore quadratico sul tratto finale con shock è il minore in A (18.298.804) e quello di D è 19.771.478; D vince solo sul rapporto.
+In valori assoluti, D ha il maggior errore sul tratto calmo (259,7, contro 120,4 di A), e per questo il suo rapporto è il più basso. Sul tratto finale con shock l'errore minore è quello di A (18.298.804, contro 19.771.478 di D).
 
 ## Limiti noti dell'esperimento
 

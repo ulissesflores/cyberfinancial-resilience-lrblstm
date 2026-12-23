@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="0.0004 gap in Resilience Index between C and the other three, which tie; 76,136x squared error under shock over calm for D; plain LSTM (A): 152,021x; 4/4 models with 0 recovery steps: the criterion always holds by construction; 0.471 calibration error (ECE) of D under shock; plain LSTM (A): 0.288" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="0.0004 gap in Resilience Index between C and the other three, which tie; 76,136x squared-error ratio of D, shock over calm: the lowest, from the highest calm error; 4/4 models with 0 recovery steps: the criterion always holds by construction; 0.471 calibration error (ECE) of D under shock; plain LSTM (A): 0.288" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 The research page cited by [`CITATION.cff`](CITATION.cff) is in Portuguese (the pages in the other languages carry a translated title over the
@@ -57,7 +57,7 @@ No stress-propagation analysis is implemented.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="Squared error under shock over calm regime, by model (lower is better): A  plain LSTM 152,021; B  Bayesian (MC-dropout) 93,441; C  Little penalty 149,850; D  Bayesian + Little penalty 76,136" src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="Squared error under shock over calm regime, by model: A  plain LSTM 152,021; B  Bayesian (MC-dropout) 93,441; C  Little penalty 149,850; D  Bayesian + Little penalty 76,136. The lowest ratio (D) comes from the highest error in the calm stretch: 259.7, against 120.4 for A. Under shock the lowest error is A's: 18,298,804, against 19,771,478 for D." src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 ## See it work
@@ -132,7 +132,7 @@ leaves a backlog that the service rate cannot clear before the series ends. Each
 that model's training error on the calm stretch, so a lower ratio is not a better forecast. Read the table as "A, B and D tie on the index and C is 0.0004 above; D has the lowest ratio; the two Bayesian arms have the higher ECE", on this
 simulator and this seed.
 
-In absolute terms the squared error on the shocked tail is lowest for A (18,298,804) and D's is 19,771,478; D wins only the ratio.
+In absolute terms D has the highest error on the calm stretch (259.7, against 120.4 for A), and its ratio is the lowest for that reason. On the shocked tail the lowest error is A's (18,298,804, against 19,771,478 for D).
 
 ## Known limits of the experiment
 

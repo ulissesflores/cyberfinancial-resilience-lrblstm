@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="0,0004 de diferencia en el Índice de Resiliencia entre C y los otros tres, que empatan; 76.136x de error cuadrático bajo choque sobre calma en D; LSTM simple (A): 152.021x; 4/4 modelos con 0 pasos de recuperación: el criterio siempre se cumple; 0,471 de error de calibración (ECE) de D bajo choque; LSTM simple (A): 0,288" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="0,0004 de diferencia en el Índice de Resiliencia entre C y los otros tres, que empatan; 76.136x razón de error de D, choque sobre calma: la menor, por el mayor error en calma; 4/4 modelos con 0 pasos de recuperación: el criterio siempre se cumple; 0,471 de error de calibración (ECE) de D bajo choque; LSTM simple (A): 0,288" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 La página de investigación citada en [`CITATION.cff`](CITATION.cff) está en portugués (las páginas de los otros idiomas llevan el título traducido sobre el texto en
@@ -58,7 +58,7 @@ imprimen. No hay ningún análisis de propagación de estrés implementado.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-es-dark.svg">
-  <img alt="Error cuadrático bajo choque sobre el régimen calmo, por modelo (menor es mejor): A  LSTM simple 152.021; B  Bayesiana (MC-dropout) 93.441; C  Penalización de Little 149.850; D  Bayesiana + penalización de Little 76.136" src="assets/brand/chart-es-light.svg" width="100%">
+  <img alt="Error cuadrático bajo choque sobre el régimen calmo, por modelo: A  LSTM simple 152.021; B  Bayesiana (MC-dropout) 93.441; C  Penalización de Little 149.850; D  Bayesiana + penalización de Little 76.136. La razón más baja (D) viene del mayor error en calma: 259,7, frente a 120,4 de A. Bajo choque, el menor error es el de A: 18.298.804, frente a 19.771.478 de D." src="assets/brand/chart-es-light.svg" width="100%">
 </picture>
 
 ## Véalo funcionar
@@ -133,7 +133,7 @@ deja un atraso que la tasa de servicio no consigue vaciar antes de que acabe la 
 error de entrenamiento de ese modelo en el tramo calmo, así que una razón menor no es un pronóstico mejor. Lea la tabla como "A, B y D empatan en el índice y C queda 0,0004 por encima; D tiene la menor razón; los dos brazos bayesianos tienen el ECE más alto", en este
 simulador y con esta semilla.
 
-En valores absolutos, el error cuadrático en el tramo final con choques es el menor en A (18.298.804) y el de D es 19.771.478; D solo gana en la razón.
+En valores absolutos, D tiene el mayor error en el tramo calmo (259,7, frente a 120,4 de A), y por eso su razón es la más baja. En el tramo final con choques, el menor error es el de A (18.298.804, frente a 19.771.478 de D).
 
 ## Límites conocidos del experimento
 

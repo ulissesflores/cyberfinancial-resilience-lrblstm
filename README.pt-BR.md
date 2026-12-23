@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="0,0004 de diferença no Índice de Resiliência entre C e os outros três, que empatam; 76.136x razão do erro quadrático de D, choque sobre calmaria; LSTM simples (A): 152.021x; 4/4 modelos com 0 passos de recuperação: o critério vale por construção; 0,471 de erro de calibração (ECE) de D sob choque; LSTM simples (A): 0,288" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="0,0004 de diferença no Índice de Resiliência entre C e os outros três, que empatam; 76.136x razão de erro de D, choque sobre calmaria: a menor, pelo maior erro na calmaria; 4/4 modelos com 0 passos de recuperação: o critério vale por construção; 0,471 de erro de calibração (ECE) de D sob choque; LSTM simples (A): 0,288" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 A página de pesquisa citada em [`CITATION.cff`](CITATION.cff) está em português (as páginas dos outros idiomas trazem o título traduzido sobre o texto em
@@ -58,7 +58,7 @@ imprimem. Nenhuma análise de propagação de estresse está implementada.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-pt-BR-dark.svg">
-  <img alt="Erro quadrático sob choque sobre o regime calmo, por modelo (menor é melhor): A  LSTM simples 152.021; B  Bayesiana (MC-dropout) 93.441; C  Penalidade de Little 149.850; D  Bayesiana + penalidade de Little 76.136" src="assets/brand/chart-pt-BR-light.svg" width="100%">
+  <img alt="Erro quadrático sob choque sobre o regime calmo, por modelo: A  LSTM simples 152.021; B  Bayesiana (MC-dropout) 93.441; C  Penalidade de Little 149.850; D  Bayesiana + penalidade de Little 76.136. A menor razão (D) vem do maior erro na calmaria: 259,7, contra 120,4 do A. Sob choque, o menor erro é o do A: 18.298.804, contra 19.771.478 do D." src="assets/brand/chart-pt-BR-light.svg" width="100%">
 </picture>
 
 ## Veja funcionando
@@ -133,7 +133,7 @@ deixa um acúmulo que a taxa de atendimento não consegue esvaziar antes de a s�
 erro de treino daquele modelo no trecho calmo, então razão menor não é previsão melhor. Leia a tabela como "A, B e D empatam no índice e C fica 0,0004 acima; D tem a menor razão; os dois braços bayesianos têm ECE maior", neste
 simulador e com esta semente.
 
-Em valores absolutos, o erro quadrático na cauda com choques é o menor em A (18.298.804) e o de D é 19.771.478; D só vence na razão.
+Em valores absolutos, D tem o maior erro no trecho calmo (259,7, contra 120,4 do A), e por isso a razão dele é a menor. Na cauda com choques, o menor erro é o do A (18.298.804, contra 19.771.478 do D).
 
 ## Limites conhecidos do experimento
 
