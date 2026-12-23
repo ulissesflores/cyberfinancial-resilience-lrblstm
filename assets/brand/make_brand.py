@@ -103,6 +103,14 @@ def wrap(s: str, width: int) -> list[str]:
     return lines + [cur]
 
 
+def fit(s: str, width: int, most: int) -> list[str]:
+    """Wrap ``s`` and refuse a text that needs more than ``most`` lines, instead of cutting it."""
+    lines = wrap(s, width)
+    if len(lines) > most:
+        raise ValueError(f"{len(lines)} lines, at most {most}: {s}")
+    return lines
+
+
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
@@ -217,7 +225,7 @@ def banner(spec: dict, lang: str, theme: str, facts: dict) -> str:
             rtl,
         )
     )
-    for k, line in enumerate(wrap(tag, 78 if not rtl else 66)):
+    for k, line in enumerate(fit(tag, 78 if not rtl else 66, 2)):
         body.append(text(ax, 212 + k * 30, line, c["ink"], 22, 400, side, rtl))
     body.append(text(ax, 276, T["chips"], c["mute"], 16, 400, side, rtl))
     return svg(w, h, f"{spec['repo']}: {tag}", body)
@@ -247,7 +255,7 @@ def cards(spec: dict, lang: str, theme: str, facts: dict) -> str:
         label = (
             T["cards"][i].format(**spec["vars"](facts, lang)) if "vars" in spec else T["cards"][i]
         )
-        for k, line in enumerate(wrap(label, 30 if not rtl else 26)[:4]):
+        for k, line in enumerate(fit(label, 30 if not rtl else 26, 3)):
             body.append(text(cx, 124 + k * 21, line, c["ink"], 15, 400, anchor, rtl))
     v = spec["vars"](facts, lang) if "vars" in spec else {}
     alt = "; ".join(f"{n} {lbl.format(**v)}" for n, lbl in zip(shown, T["cards"], strict=True))
@@ -263,7 +271,7 @@ def chart(spec: dict, lang: str, theme: str, facts: dict) -> str:
     dec = ch.get("decimals", 0)
     w = 1280
     top, rh = 96, 52
-    h = top + rh * len(rows) + 70
+    h = top + rh * len(rows) + 90
     vmax = max(abs(v) for _, v, _ in rows)
     lab_w, val_w = 420, 150
     x0 = w - 40 - lab_w if rtl else 40 + lab_w
@@ -302,22 +310,15 @@ def chart(spec: dict, lang: str, theme: str, facts: dict) -> str:
                 )
             body.append(text(40, y + 21, label, c["ink"], 18, 500, "start"))
             body.append(text(x0 + n + 14, y + 22, fmt(v, lang, dec), c["ink"], 19, 700, "start"))
-    foot = ch.get("note", {}).get(lang, "")
-    if foot:
-        body.append(
-            text(
-                w - 40 if rtl else 40,
-                h - 24,
-                foot,
-                c["mute"],
-                15,
-                400,
-                "end" if rtl else "start",
-                rtl,
-            )
-        )
+    legend = T["legend"].format(**spec["vars"](facts, lang))
+    lines = fit(legend, 175, 1) + fit(ch.get("note", {}).get(lang, ""), 175, 1)
+    for i, line in enumerate(lines):
+        y = h - 24 - 23 * (len(lines) - 1 - i)
+        tone = c["ink"] if i < len(lines) - 1 else c["mute"]
+        x, side = (w - 40, "end") if rtl else (40, "start")
+        body.append(text(x, y, line, tone, 15, 400, side, rtl))
     alt = f"{T['chart_title']}: " + "; ".join(f"{a} {fmt(v, lang, dec)}" for a, v, _ in rows)
-    return svg(w, h, alt, body)
+    return svg(w, h, f"{alt}. {legend}", body)
 
 
 def write_all(spec: dict, out: Path, facts: dict) -> list[str]:
@@ -390,6 +391,8 @@ def measure() -> dict:
         "ri_lo": min(ri.values()),
         "ri_hi": max(ri.values()),
         "deg": deg,
+        "mse_calm": {a: models[a]["mse_calm"] for a in ARMS},
+        "mse_shock": {a: models[a]["mse_shock"] for a in ARMS},
         "deg_lo": min(deg.values()),
         "deg_hi": max(deg.values()),
         "deg_lo_arm": min(deg, key=deg.get),
@@ -411,7 +414,10 @@ def _vars(f: dict, lang: str) -> dict:
         "best": f["ri_best"],
         "gap": fmt(f["ri_gap"], lang, 4),
         "deg_lo": fmt(f["deg_lo"], lang, 0),
-        "deg_a": fmt(f["deg"]["A"], lang, 0),
+        "ca": fmt(f["mse_calm"]["A"], lang, 1),
+        "cd": fmt(f["mse_calm"]["D"], lang, 1),
+        "sa": fmt(f["mse_shock"]["A"], lang, 0),
+        "sd": fmt(f["mse_shock"]["D"], lang, 0),
         "ece_a": fmt(f["ece_shock"]["A"], lang, 3),
     }
 
@@ -428,67 +434,72 @@ SPEC = {
     "text": {
         "en": dict(
             title="Little's Law and a Bayesian LSTM under shock",
-            tag="On simulated data the full LR-BLSTM (D) does not come first, and the squared error of every model grows at least {deg_lo}x under shock.",
+            tag="On simulated data the full LR-BLSTM (D) ties with the plain LSTM on the Resilience Index; the hypothesis is not confirmed.",
             chips="simulated data, not market data  ·  one seed  ·  four models, A to D",
             cards=[
-                "gap in Resilience Index between {best}, first on that measure, and the other three; the hypothesis had D first",
-                "squared error under shock over calm regime for D, the lowest of the four; the plain LSTM (A) is {deg_a}x",
-                "models with a recovery time of 0 steps: the criterion holds at every step by construction",
-                "calibration error (ECE) of D under shock; the plain LSTM (A) scores {ece_a}, lower is better",
+                "gap in Resilience Index between {best} and the other three, which tie",
+                "squared-error ratio of D, shock over calm: the lowest, from the highest calm error",
+                "models with 0 recovery steps: the criterion always holds by construction",
+                "calibration error (ECE) of D under shock; plain LSTM (A): {ece_a}",
             ],
-            chart_title="Squared error under shock over calm regime, by model (lower is better)",
+            chart_title="Squared-error ratio (shock/calm), by model",
+            legend="The lowest ratio (D) comes from the highest error in the calm stretch: {cd}, against {ca} for A. Under shock the lowest error is A's: {sa}, against {sd} for D.",
             note="Simulated data, one seed (42), one run; the shocked tail lies outside the calm regime the models were trained on.",
         ),
         "pt-BR": dict(
             title="A Lei de Little e uma LSTM bayesiana sob choque",
-            tag="Em dados simulados, a LR-BLSTM completa (D) não fica em primeiro, e o erro quadrático de todo modelo cresce ao menos {deg_lo}x sob choque.",
+            tag="Em dados simulados, a LR-BLSTM completa (D) empata com a LSTM simples no Índice de Resiliência; a hipótese não se confirma.",
             chips="dados simulados, não de mercado  ·  uma semente  ·  quatro modelos, de A a D",
             cards=[
-                "de diferença no Índice de Resiliência entre {best}, primeiro nessa medida, e os outros três; a hipótese previa D",
-                "de erro quadrático sob choque sobre o regime calmo em D, o menor dos quatro; a LSTM simples (A) tem {deg_a}x",
-                "modelos com tempo de recuperação de 0 passo: o critério vale em cada passo por construção",
-                "de erro de calibração (ECE) de D sob choque; a LSTM simples (A) marca {ece_a}, menor é melhor",
+                "de diferença no Índice de Resiliência entre {best} e os outros três, que empatam",
+                "razão de erro quadrático de D, choque/calmaria: a menor, pelo maior erro na calmaria",
+                "modelos com 0 passos de recuperação: o critério vale por construção",
+                "de erro de calibração (ECE) de D sob choque; LSTM simples (A): {ece_a}",
             ],
-            chart_title="Erro quadrático sob choque sobre o regime calmo, por modelo (menor é melhor)",
+            chart_title="Erro quadrático sob choque sobre o regime calmo, por modelo",
+            legend="A menor razão (D) vem do maior erro na calmaria: {cd}, contra {ca} do A. Sob choque, o menor erro é o do A: {sa}, contra {sd} do D.",
             note="Dados simulados, uma semente (42), uma execução; a cauda com choques fica fora do regime calmo em que os modelos foram treinados.",
         ),
         "es": dict(
             title="La Ley de Little y una LSTM bayesiana bajo choque",
-            tag="En datos simulados, la LR-BLSTM completa (D) no queda primera, y el error cuadrático de todo modelo crece al menos {deg_lo}x bajo choque.",
+            tag="En datos simulados, la LR-BLSTM completa (D) empata con la LSTM simple en el Índice de Resiliencia; la hipótesis no se confirma.",
             chips="datos simulados, no de mercado  ·  una semilla  ·  cuatro modelos, de A a D",
             cards=[
-                "de diferencia en el Índice de Resiliencia entre {best}, primero en esa medida, y los otros tres; la hipótesis preveía D",
-                "de error cuadrático bajo choque sobre régimen calmo en D, el menor; en la LSTM simple (A) es {deg_a}x",
-                "modelos con tiempo de recuperación de 0 pasos: el criterio se cumple en cada paso por construcción",
-                "de error de calibración (ECE) de D bajo choque; la LSTM simple (A) marca {ece_a}, menor es mejor",
+                "de diferencia en el Índice de Resiliencia entre {best} y los otros tres, que empatan",
+                "razón de error cuadrático de D, choque/calma: la menor, por el mayor error en calma",
+                "modelos con 0 pasos de recuperación: el criterio se cumple por construcción",
+                "de error de calibración (ECE) de D bajo choque; LSTM simple (A): {ece_a}",
             ],
-            chart_title="Error cuadrático bajo choque sobre el régimen calmo, por modelo (menor es mejor)",
+            chart_title="Error cuadrático bajo choque sobre el régimen calmo, por modelo",
+            legend="La razón más baja (D) viene del mayor error en calma: {cd}, frente a {ca} de A. Bajo choque, el menor error es el de A: {sa}, frente a {sd} de D.",
             note="Datos simulados, una semilla (42), una ejecución; el tramo final con choques queda fuera del régimen calmo con que se entrenaron los modelos.",
         ),
         "it": dict(
             title="La legge di Little e una LSTM bayesiana sotto shock",
-            tag="Su dati simulati la LR-BLSTM completa (D) non arriva prima, e l'errore quadratico di ogni modello cresce di almeno {deg_lo}x sotto shock.",
+            tag="Su dati simulati la LR-BLSTM completa (D) pareggia con la LSTM semplice nell'Indice di Resilienza; l'ipotesi non è confermata.",
             chips="dati simulati, non di mercato  ·  un seed  ·  quattro modelli, da A a D",
             cards=[
-                "di scarto nell'Indice di Resilienza tra {best}, primo su quella misura, e gli altri tre; l'ipotesi prevedeva D",
-                "di errore quadratico sotto shock su regime calmo per D, il più basso; per la LSTM semplice (A) è {deg_a}x",
-                "modelli con un tempo di recupero di 0 passi: il criterio vale a ogni passo per costruzione",
-                "di errore di calibrazione (ECE) di D sotto shock; la LSTM semplice (A) ottiene {ece_a}, meno è meglio",
+                "di scarto nell'Indice di Resilienza tra {best} e gli altri tre, che sono pari",
+                "rapporto tra errori quadratici di D, shock/calma: il minore, per il maggior errore in calma",
+                "modelli con 0 passi di recupero: il criterio vale sempre per costruzione",
+                "di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): {ece_a}",
             ],
-            chart_title="Errore quadratico sotto shock rispetto al regime calmo, per modello (meno è meglio)",
+            chart_title="Errore quadratico sotto shock rispetto al regime calmo, per modello",
+            legend="Il rapporto più basso (D) viene dal maggior errore in calma: {cd}, contro {ca} di A. Sotto shock l'errore minore è quello di A: {sa}, contro {sd} di D.",
             note="Dati simulati, un seed (42), un'esecuzione; il tratto finale con shock sta fuori dal regime calmo su cui i modelli sono stati addestrati.",
         ),
         "he": dict(
             title="חוק ליטל ורשת LSTM בייסיאנית תחת הלם",
-            tag="בנתונים מדומים, ‏LR-BLSTM המלא (D) אינו במקום הראשון, והשגיאה הריבועית של כל מודל גדלה לפחות פי {deg_lo} תחת הלם.",
+            tag="בנתונים מדומים, ‏LR-BLSTM המלא (D) משתווה ל-LSTM הרגיל במדד החוסן; ההשערה אינה מאושרת.",
             chips="נתונים מדומים, לא נתוני שוק  ·  זרע אחד  ·  ארבעה מודלים, A עד D",
             cards=[
-                "הפער במדד החוסן בין {best}, הראשון במדד הזה, לשלושת האחרים; ההשערה חזתה את D ראשון",
-                "יחס שגיאה ריבועית תחת הלם למשטר השקט ב-D, הנמוך מבין הארבעה; ב-LSTM הרגיל (A) היא פי {deg_a}",
-                "מודלים עם זמן התאוששות של 0 צעדים: הקריטריון מתקיים בכל צעד מעצם הבנייה",
-                "שגיאת כיול (ECE) של D תחת הלם; ב-LSTM הרגיל (A) היא {ece_a}, נמוך יותר טוב יותר",
+                "הפער במדד החוסן בין {best} לשלושת האחרים, ששווים ביניהם",
+                "יחס שגיאות ריבועיות של D, הלם/שקט: הנמוך, בגלל השגיאה הגבוהה ביותר בשקט",
+                "מודלים עם 0 צעדי התאוששות: הקריטריון מתקיים תמיד מעצם הבנייה",
+                "שגיאת כיול (ECE) של D תחת הלם; ב-LSTM הרגיל (A): {ece_a}",
             ],
-            chart_title="שגיאה ריבועית תחת הלם ביחס למשטר השקט, לפי מודל (נמוך יותר טוב יותר)",
+            chart_title="שגיאה ריבועית תחת הלם ביחס למשטר השקט, לפי מודל",
+            legend="היחס הנמוך ביותר (D) נובע מהשגיאה הגבוהה ביותר בקטע השקט: {cd}, לעומת {ca} ב-A. תחת הלם השגיאה הנמוכה ביותר היא של A: {sa}, לעומת {sd} ב-D.",
             note="נתונים מדומים, זרע אחד (42), הרצה אחת; הזנב עם ההלמים נמצא מחוץ למשטר השקט שעליו אומנו המודלים.",
         ),
     },
@@ -548,7 +559,7 @@ SPEC = {
                     "D  ‏בייסיאני + עונש ליטל",
                 ),
                 "value": lambda f: f["deg"]["D"],
-                "tone": "acc",
+                "tone": "flat",
             },
         ],
     },

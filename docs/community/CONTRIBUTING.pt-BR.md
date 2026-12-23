@@ -12,7 +12,7 @@ Obrigado pelo interesse. Este é um repositório de pesquisa, então algumas reg
 ## Preparação
 
 ```bash
-uv venv --python 3.11 .venv
+uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -r requirements.lock.txt   # the full environment; requirements.txt has only the 7 top-level pins
 pip install ruff interrogate   # only for the lint step of the gate
 ```

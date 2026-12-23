@@ -146,6 +146,9 @@ def _simulation():
     return series, little_residual(series)
 
 
+RAIZ_NOME = "cyberfinancial-resilience-lrblstm"
+
+
 class TestFatosDaArte(unittest.TestCase):
     """The pictures are generated from the frozen files, never typed."""
 
@@ -278,15 +281,15 @@ class TestFatosDaArte(unittest.TestCase):
         for nome in ("lab-lockup-light.png", "lab-lockup-dark.png"):
             self.assertTrue((BRAND / nome).is_file(), nome)
 
-    def test_rotulos_dos_cartoes_cabem_em_quatro_linhas(self) -> None:
-        """No card label is cut by the four-line limit of the generator."""
+    def test_rotulos_dos_cartoes_cabem_em_tres_linhas(self) -> None:
+        """No card label needs more than three lines."""
         f = mb.measure()
         for lang in LANGS:
             largura = 26 if mb.MARKS[lang]["rtl"] else 30
             variaveis = mb.SPEC["vars"](f, lang)
             for rotulo in mb.SPEC["text"][lang]["cards"]:
                 linhas = mb.wrap(rotulo.format(**variaveis), largura)
-                self.assertLessEqual(len(linhas), 4, f"{lang}: {rotulo}")
+                self.assertLessEqual(len(linhas), 3, f"{lang}: {rotulo}")
 
     def test_figuras_sao_as_que_o_gerador_escreveria(self) -> None:
         """Every picture is byte for byte what the generator writes today."""
@@ -312,6 +315,53 @@ class TestReadmes(unittest.TestCase):
             texto = (RAIZ / nome).read_text(encoding="utf-8")
             for s in _expected(lang):
                 self.assertIn(s, texto, f"{nome} lacks {s}")
+
+    def test_a_menor_razao_vem_do_maior_erro_na_calmaria(self) -> None:
+        """Each README lists each JSON error value of A and D twice."""
+        m = json.loads(FROZEN.read_text(encoding="utf-8"))["models"]
+        calm = {a: m[a]["mse_calm"] for a in "ABCD"}
+        shock = {a: m[a]["mse_shock"] for a in "ABCD"}
+        self.assertEqual(max(calm, key=calm.get), "D")
+        self.assertEqual(min(shock, key=shock.get), "A")
+        self.assertEqual({row["tone"] for row in mb.SPEC["chart"]["rows"]}, {"flat"})
+        for lang, nome in LANGS.items():
+            texto = (RAIZ / nome).read_text(encoding="utf-8")
+            for v, casas in ((calm["A"], 1), (calm["D"], 1), (shock["A"], 0), (shock["D"], 0)):
+                n = mb.fmt(v, lang, casas)
+                self.assertEqual(texto.count(n), 2, f"{nome}: expected {n} twice")
+
+    def test_tabela_de_resultados_tem_cada_numero_no_seu_modelo(self) -> None:
+        """Each row of the results table carries the numbers of its own model, in order."""
+        f = mb.measure()
+        for lang, nome in LANGS.items():
+            texto = (RAIZ / nome).read_text(encoding="utf-8").replace("\u200e", "")
+            linhas = {ln[2]: ln for ln in texto.split("\n") if re.match(r"\| [ABCD] \|", ln)}
+            for arm in "ABCD":
+                celulas = [c.strip() for c in linhas[arm].strip("|").split("|")]
+                esperado = [
+                    mb.fmt(f["deg"][arm], lang, 0),
+                    mb.fmt(f["ece_shock"][arm], lang, 3),
+                    mb.fmt(f["ri"][arm], lang, 4),
+                ]
+                self.assertEqual(
+                    celulas[3:], [x.replace("\u200e", "") for x in esperado], f"{nome} {arm}"
+                )
+
+    def test_alvo_corrompido_e_o_que_o_texto_diz(self) -> None:
+        """The count of scored steps with injected noise is the one every README gives."""
+        feito = _simulation()
+        if feito is None:
+            self.skipTest("NumPy is not installed")
+        series, _ = feito
+        f = mb.measure()
+        n_win = f["n_steps"] - f["seq_len"]
+        inicio = int(n_win * 2 / 3) + f["seq_len"]
+        ruido = int((series["obs_W"][inicio:] != series["W"][inicio:]).sum())
+        self.assertEqual(ruido, 500)
+        for lang, nome in LANGS.items():
+            texto = (RAIZ / nome).read_text(encoding="utf-8")
+            for valor in (ruido, f["n_steps"] - inicio):
+                self.assertGreaterEqual(texto.count(mb.fmt(valor, lang, 0)), 2, nome)
 
     def test_contagem_de_testes_do_selo_do_readme(self) -> None:
         """The tests badge of each README matches the number of tests in ``tests/``."""
@@ -373,11 +423,21 @@ class TestReadmes(unittest.TestCase):
 
     def test_paridade_com_o_ingles(self) -> None:
         """The translations have the numbers, link targets and structure of the English file."""
-        n_en, a_en, e_en = _perfil((RAIZ / LANGS["en"]).read_text(encoding="utf-8"))
+        site = "https://ulissesflores.com/"
+        prefixo = {"en": "en/", "pt-BR": "", "es": "es/", "it": "it/", "he": "he/"}
+
+        def ler(lang: str) -> str:
+            """Return the text with the site page of its own language in a common form."""
+            texto = (RAIZ / LANGS[lang]).read_text(encoding="utf-8")
+            pagina = f"({site}{prefixo[lang]}repositorios/{RAIZ_NOME})"
+            self.assertEqual(texto.count(pagina), 1, f"{lang}: page of the site")
+            return texto.replace(pagina, f"({site}page)")
+
+        n_en, a_en, e_en = _perfil(ler("en"))
         for lang, nome in LANGS.items():
             if lang == "en":
                 continue
-            n, a, e = _perfil((RAIZ / nome).read_text(encoding="utf-8"))
+            n, a, e = _perfil(ler(lang))
             self.assertEqual(dict(n_en - n), {}, f"{nome}: numbers missing")
             self.assertEqual(dict(n - n_en), {}, f"{nome}: numbers added")
             self.assertEqual(dict(a_en - a), {}, f"{nome}: link targets missing")
