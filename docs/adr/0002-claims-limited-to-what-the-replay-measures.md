@@ -17,7 +17,7 @@ presented as a property of the calm regime, although the simulator
 defines the lead time as `L / max(lambda, 1e-6)` at every step. The
 text did not say that the squared errors are measured against the observed lead time, which carries noise added on purpose in
 500 of the 1,984 scored steps. The contributor setup and the badge said Python 3.11, while the lock was
-generated with 3.12, and the quick start compared a run through a path with angle brackets, which a shell does not accept.
+generated with 3.12, and the quick start compared a run through a path with angle brackets, which a shell interprets as redirections.
 
 ## Decision
 
