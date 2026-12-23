@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18275035-0f766e)](https://doi.org/10.5281/zenodo.18275035)
 ![codice: Apache-2.0](https://img.shields.io/badge/codice-Apache--2.0-0f766e)
 ![testo e figure: CC BY 4.0](https://img.shields.io/badge/testo-CC--BY--4.0-0f766e)
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-0f766e)
+![Python 3.12](https://img.shields.io/badge/python-3.12-0f766e)
 ![test: 13](https://img.shields.io/badge/tests-13_passing-0f766e)
 ![ablazione: dati simulati](https://img.shields.io/badge/ablazione-dati%20simulati-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18558/badge)](https://www.bestpractices.dev/projects/18558)
@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x di errore quadratico sotto shock su calma per D; LSTM semplice (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x l'errore quadratico di D in calma, sotto shock; LSTM semplice (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 La pagina di ricerca citata in [`CITATION.cff`](CITATION.cff) è in portoghese (le pagine delle altre lingue portano il titolo tradotto sopra il testo in
@@ -75,11 +75,11 @@ riportano. Non è implementata alcuna analisi di propagazione dello stress.
 | | |
 |---|---|
 | Domanda | Una LSTM bayesiana regolarizzata dalla legge di Little mantiene una coda più resiliente sotto shock rispetto alla LSTM semplice? |
-| Fase 1 (codice) | API pubblica REST di Binance, BTC/USDT, barre da 1 minuto di OHLCV per 90 giorni e, solo con `--with_trades`, transazioni per 14 giorni (si ferma dopo il lotto che supera 200.000), raccolte su richiesta in `runs/<RUN_ID>/` |
+| Fase 1 (codice) | API pubblica REST di Binance, BTC/USDT, barre da 1 minuto di OHLCV per 90 giorni e, solo con `--with_trades`, transazioni per 14 giorni (si ferma dopo il lotto che raggiunge 200.000), raccolte su richiesta in `runs/<RUN_ID>/` |
 | Fase 2 (risultato congelato) | simulatore di 6.000 passi, quattro modelli (da A a D), 12 epoche, finestra di 48 passi, 30 campioni di dropout in inferenza, peso della penalità di Little 0,5, seed 42 |
 | Dati di mercato nel repository | nessuno |
 | Test | 13 (`pytest -q tests`), più i test del README in `tests_readme/` |
-| Ambiente | Python 3.12 o successivo per l'insieme completo, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
+| Ambiente | Python 3.12 (testato) per l'insieme completo, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
 
 ## Avvio rapido
 
@@ -147,14 +147,14 @@ Ogni punto è stato verificato eseguendo il codice di questo repository; gli scr
 6. **Il test dell'ipotesi è più lasco dell'ipotesi.** `thesis_confirmed` è vero quando D ha l'indice migliore e il degrado minore è di C o D (`scripts/train_lr_blstm.py`); qui è falso in ogni caso.
 7. **`--epochs` è registrato ma non applicato.** L'addestramento usa sempre il suo valore predefinito di 12 epoche; qui il valore predefinito coincide.
 8. **Un'inizializzazione per braccio.** Il seed di addestramento di un braccio è il seed dell'esecuzione più il codice della sua lettera, quindi una sola esecuzione non separa i due interruttori dal rumore di inizializzazione.
-9. **Il bersaglio valutato è corrotto di proposito.** Gli errori quadratici e l'ECE confrontano le previsioni con il tempo di permanenza osservato (`obs_W`). Lo shock avversario lo moltiplica per rumore casuale in 500 dei 1.984 passi valutati, quindi parte di ogni errore è rumore che nessun modello potrebbe prevedere.
+9. **Il bersaglio valutato è corrotto di proposito.** Gli errori quadratici e l'ECE confrontano le previsioni con il tempo di permanenza osservato (`obs_W`). Lo shock avversario lo moltiplica per rumore casuale in 500 dei 1.984 passi valutati, quindi il bersaglio include rumore iniettato.
 
 ## Che cosa si afferma e che cosa no
 
 | Affermato | Non affermato |
 |---|---|
 | I numeri di [`results/ablation-seed42.json`](results/ablation-seed42.json) sono quelli che le immagini e i cinque README riportano; i test verificano la tabella dei risultati, le immagini e la parità dei cinque file | Che valgano per un altro seed, un altro calendario di shock o mercati reali: un seed, un'esecuzione |
-| Il simulatore definisce il tempo di permanenza come W = L / lambda a ogni passo, quindi il suo residuo è zero per costruzione; il simulatore è deterministico per un seed fisso | Che la legge di Little valga nei mercati cripto reali: le variabili della Fase 1 sono proxy, non misure di coda |
+| Il simulatore definisce il tempo di permanenza come `W = L / max(lambda, 1e-6)`, quindi il suo residuo è solo errore di virgola mobile; il simulatore è deterministico per un seed fisso | Che la legge di Little valga nei mercati cripto reali: le variabili della Fase 1 sono proxy, non misure di coda |
 | Con l'ambiente del lock del commit `ce198b1` (torch 2.12.0) l'esecuzione ha riprodotto il file congelato byte per byte (due esecuzioni) | L'uguaglianza byte per byte con il lock di oggi (torch 2.16.0) o su altre piattaforme: con torch 2.16.0 gli errori quadratici e i loro rapporti cambiano dalla sesta cifra significativa, con gli stessi vincitori |
 | L'ipotesi scritta nel codice (D con il degrado minore e l'indice maggiore) non è confermata in questa esecuzione | Che l'idea della LR-BLSTM fallisca: è un piccolo simulatore, con una configurazione e un criterio di recupero vuoto per costruzione |
 | La raccolta della Fase 1 usa per impostazione predefinita BTC/USDT, barre da 1 minuto, 90 giorni di OHLCV e, solo con `--with_trades`, 14 giorni di transazioni (i numeri sono i valori predefiniti di `collect_data.py`, ripetuti in `configs/data.yaml`) | Qualsiasi risultato di mercato: qui non è versionata alcuna esecuzione della Fase 1, e nessuna è stata eseguita per questo README |
@@ -164,8 +164,8 @@ Ogni punto è stato verificato eseguendo il codice di questo repository; gli scr
 Non esiste un sigillo per l'intero repository. Esiste il contratto di esecuzione: ogni cartella di esecuzione contiene un `manifest.json` e, quando ha artefatti, un `checksums.sha256`, e il
 risultato congelato è un solo file con impronta registrata.
 
-La provenienza qui è per esecuzione, non per repository: i checksum qui sotto sono tutto ciò che c'è. Nella Fase 1, esegui `data_summary.py`
-dopo l'analisi esplorativa e prima di verificare: l'analisi scrive nel proprio log dopo averne calcolato l'impronta. Tre commit su `main` non sono firmati (`fd7cebd`, `ff46411`, `1e7d409`, tutti precedenti alla riscrittura del README); non si possono firmare senza riscrivere la storia, quindi restano così.
+La provenienza qui è per esecuzione, non per repository: il manifesto registra parametri, ambiente e commit, e i checksum coprono i file. Nella Fase 1, esegui `data_summary.py`
+dopo l'analisi esplorativa e prima di verificare: l'analisi scrive nel proprio log dopo averne calcolato l'impronta.
 
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736

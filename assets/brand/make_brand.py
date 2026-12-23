@@ -453,8 +453,8 @@ SPEC = {
             chips="dados simulados, não de mercado  ·  uma semente  ·  quatro modelos, de A a D",
             cards=[
                 "de diferença no Índice de Resiliência entre {best} e os outros três, que empatam",
-                "de erro quadrático sob choque sobre o calmo em D; LSTM simples (A): {deg_a}x",
-                "modelos com 0 passo de recuperação: o critério sempre vale por construção",
+                "o erro quadrático de D no regime calmo, sob choque; LSTM simples (A): {deg_a}x",
+                "modelos com 0 passos de recuperação: o critério vale por construção",
                 "de erro de calibração (ECE) de D sob choque; LSTM simples (A): {ece_a}",
             ],
             chart_title="Erro quadrático sob choque sobre o regime calmo, por modelo (menor é melhor)",
@@ -479,7 +479,7 @@ SPEC = {
             chips="dati simulati, non di mercato  ·  un seed  ·  quattro modelli, da A a D",
             cards=[
                 "di scarto nell'Indice di Resilienza tra {best} e gli altri tre, che sono pari",
-                "di errore quadratico sotto shock su calma per D; LSTM semplice (A): {deg_a}x",
+                "l'errore quadratico di D in calma, sotto shock; LSTM semplice (A): {deg_a}x",
                 "modelli con 0 passi di recupero: il criterio vale sempre per costruzione",
                 "di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): {ece_a}",
             ],

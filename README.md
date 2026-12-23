@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18275035-0f766e)](https://doi.org/10.5281/zenodo.18275035)
 ![code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-0f766e)
 ![text and figures: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-0f766e)
+![Python 3.12](https://img.shields.io/badge/python-3.12-0f766e)
 ![tests: 13](https://img.shields.io/badge/tests-13_passing-0f766e)
 ![ablation data: simulated](https://img.shields.io/badge/ablation%20data-simulated-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18558/badge)](https://www.bestpractices.dev/projects/18558)
@@ -74,11 +74,11 @@ No stress-propagation analysis is implemented.
 | | |
 |---|---|
 | Question | Does a Bayesian LSTM regularised by Little's Law keep a queue more resilient under shock than the plain LSTM? |
-| Phase 1 (code) | Binance public REST, BTC/USDT, 1-minute OHLCV for 90 days and, only with `--with_trades`, trades for 14 days (it stops after the batch that passes 200,000), collected on demand into `runs/<RUN_ID>/` |
+| Phase 1 (code) | Binance public REST, BTC/USDT, 1-minute OHLCV for 90 days and, only with `--with_trades`, trades for 14 days (it stops after the batch that reaches 200,000), collected on demand into `runs/<RUN_ID>/` |
 | Phase 2 (frozen result) | simulator of 6,000 steps, four models (A to D), 12 epochs, window of 48 steps, 30 dropout samples at inference, Little penalty weight 0.5, seed 42 |
 | Market data in the repository | none |
 | Tests | 13 (`pytest -q tests`), plus the README tests in `tests_readme/` |
-| Environment | Python 3.12 or newer for the full set, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
+| Environment | Python 3.12 (tested) for the full set, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
 
 ## Quick start
 
@@ -146,14 +146,14 @@ Each point was checked by running the code of this repository; the scripts are n
 6. **The hypothesis test is looser than the hypothesis.** `thesis_confirmed` is true when D has the best index and the lowest degradation belongs to C or D (`scripts/train_lr_blstm.py`); it is false here either way.
 7. **`--epochs` is recorded but not applied.** The trainer always runs its default of 12 epochs; the default value matches here.
 8. **One initialisation per arm.** The training seed of an arm is the run seed plus the code of its letter, so one run cannot separate the two switches from initialisation noise.
-9. **The scored target is corrupted on purpose.** The squared errors and the ECE compare predictions with the observed lead time (`obs_W`). The adversarial shock multiplies it by random noise in 500 of the 1,984 scored steps, so part of each error is noise that no model could predict.
+9. **The scored target is corrupted on purpose.** The squared errors and the ECE compare predictions with the observed lead time (`obs_W`). The adversarial shock multiplies it by random noise in 500 of the 1,984 scored steps, so the target includes injected noise.
 
 ## What is and is not claimed
 
 | Claimed | Not claimed |
 |---|---|
 | The numbers of [`results/ablation-seed42.json`](results/ablation-seed42.json) are the ones the pictures and the five READMEs print; tests check the results table, the pictures and the parity of the five files | That they hold for another seed, another shock schedule or real markets: one seed, one run |
-| The simulator defines the lead time as W = L / lambda at every step, so its residual is zero by construction; the simulator is deterministic for a fixed seed | That Little's Law holds in real crypto markets: the Phase 1 variables are proxies, not queue measurements |
+| The simulator defines the lead time as `W = L / max(lambda, 1e-6)`, so its residual is only floating-point error; the simulator is deterministic for a fixed seed | That Little's Law holds in real crypto markets: the Phase 1 variables are proxies, not queue measurements |
 | With the environment of the lock at commit `ce198b1` (torch 2.12.0) the run reproduced the frozen file byte for byte (two runs) | Byte equality with today's lock (torch 2.16.0) or on other platforms: with torch 2.16.0 the squared errors and their ratios change from the sixth significant figure, with the same winners |
 | The hypothesis written in the code (D lowest degradation and highest index) is not confirmed on this run | That the LR-BLSTM idea fails: this is a small simulator with one configuration and a recovery criterion that is vacuous by construction |
 | The Phase 1 collection defaults to BTC/USDT, 1-minute bars, 90 days of OHLCV and, only with `--with_trades`, 14 days of trades (the numbers are the defaults of `collect_data.py`, repeated in `configs/data.yaml`) | Any market finding: no Phase 1 run is versioned here, and none was run for this README |
@@ -163,8 +163,8 @@ Each point was checked by running the code of this repository; the scripts are n
 There is no repository-wide seal. What exists is the run contract: each run directory carries a `manifest.json` and, once it holds artifacts, a `checksums.sha256`, and the
 frozen result is one file with a recorded digest.
 
-Provenance here is by run, not by repository: the checksums below are the whole of it. In Phase 1, run `data_summary.py` after the
-exploratory analysis and before checking: the analysis writes to its log after hashing it. Three commits on `main` are not signed (`fd7cebd`, `ff46411`, `1e7d409`, all from before the README rewrite); they cannot be signed without rewriting the history, so they stay as they are.
+Provenance here is by run, not by repository: the manifest records parameters, environment and commit, and the checksums cover the files. In Phase 1, run `data_summary.py` after the
+exploratory analysis and before checking: the analysis writes to its log after hashing it.
 
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736

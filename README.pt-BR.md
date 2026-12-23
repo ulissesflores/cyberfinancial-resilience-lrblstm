@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18275035-0f766e)](https://doi.org/10.5281/zenodo.18275035)
 ![código: Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-Apache--2.0-0f766e)
 ![texto e figuras: CC BY 4.0](https://img.shields.io/badge/texto-CC--BY--4.0-0f766e)
-![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-0f766e)
+![Python 3.12](https://img.shields.io/badge/python-3.12-0f766e)
 ![testes: 13](https://img.shields.io/badge/tests-13_passing-0f766e)
 ![dados da ablação: simulados](https://img.shields.io/badge/dados%20da%20abla%C3%A7%C3%A3o-simulados-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18558/badge)](https://www.bestpractices.dev/projects/18558)
@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="0,0004 de diferença no Índice de Resiliência entre C e os outros três, que empatam; 76.136x de erro quadrático sob choque sobre o calmo em D; LSTM simples (A): 152.021x; 4/4 modelos com 0 passo de recuperação: o critério sempre vale por construção; 0,471 de erro de calibração (ECE) de D sob choque; LSTM simples (A): 0,288" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="0,0004 de diferença no Índice de Resiliência entre C e os outros três, que empatam; 76.136x o erro quadrático de D no regime calmo, sob choque; LSTM simples (A): 152.021x; 4/4 modelos com 0 passos de recuperação: o critério vale por construção; 0,471 de erro de calibração (ECE) de D sob choque; LSTM simples (A): 0,288" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 A página de pesquisa citada em [`CITATION.cff`](CITATION.cff) está em português (as páginas dos outros idiomas trazem o título traduzido sobre o texto em
@@ -75,11 +75,11 @@ imprimem. Nenhuma análise de propagação de estresse está implementada.
 | | |
 |---|---|
 | Pergunta | Uma LSTM bayesiana regularizada pela Lei de Little mantém uma fila mais resiliente sob choque do que a LSTM simples? |
-| Fase 1 (código) | API pública REST da Binance, BTC/USDT, barras de 1 minuto de OHLCV por 90 dias e, só com `--with_trades`, negociações por 14 dias (para depois do lote que passa de 200.000), coletadas sob demanda em `runs/<RUN_ID>/` |
+| Fase 1 (código) | API pública REST da Binance, BTC/USDT, barras de 1 minuto de OHLCV por 90 dias e, só com `--with_trades`, negociações por 14 dias (para depois do lote que atinge 200.000), coletadas sob demanda em `runs/<RUN_ID>/` |
 | Fase 2 (resultado congelado) | simulador de 6.000 passos, quatro modelos (A a D), 12 épocas, janela de 48 passos, 30 amostras de dropout na inferência, peso da penalidade de Little 0,5, semente 42 |
 | Dados de mercado no repositório | nenhum |
 | Testes | 13 (`pytest -q tests`), mais os testes do README em `tests_readme/` |
-| Ambiente | Python 3.12 ou mais novo para o conjunto completo, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
+| Ambiente | Python 3.12 (testado) para o conjunto completo, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
 
 ## Início rápido
 
@@ -147,14 +147,14 @@ Cada ponto foi conferido executando o código deste repositório; os scripts nã
 6. **O teste da hipótese é mais frouxo que a hipótese.** `thesis_confirmed` é verdadeiro quando D tem o melhor índice e a menor degradação é de C ou D (`scripts/train_lr_blstm.py`); aqui é falso de qualquer forma.
 7. **`--epochs` é registrado, mas não é aplicado.** O treino sempre roda o padrão de 12 épocas; o valor padrão coincide aqui.
 8. **Uma inicialização por braço.** A semente de treino de um braço é a semente da execução mais o código da sua letra, então uma execução não separa as duas chaves do ruído de inicialização.
-9. **O alvo da avaliação é corrompido de propósito.** Os erros quadráticos e o ECE comparam as previsões com o tempo de permanência observado (`obs_W`). O choque adversarial o multiplica por ruído aleatório em 500 dos 1.984 passos avaliados, então parte de cada erro é ruído que nenhum modelo poderia prever.
+9. **O alvo da avaliação é corrompido de propósito.** Os erros quadráticos e o ECE comparam as previsões com o tempo de permanência observado (`obs_W`). O choque adversarial o multiplica por ruído aleatório em 500 dos 1.984 passos avaliados, então o alvo inclui ruído injetado.
 
 ## O que é e o que não é afirmado
 
 | Afirmado | Não afirmado |
 |---|---|
 | Os números de [`results/ablation-seed42.json`](results/ablation-seed42.json) são os que as imagens e os cinco READMEs imprimem; testes conferem a tabela de resultados, as imagens e a paridade dos cinco arquivos | Que valham para outra semente, outro calendário de choques ou mercados reais: uma semente, uma execução |
-| O simulador define o tempo de permanência como W = L / lambda em cada passo, então o resíduo dele é zero por construção; o simulador é determinístico para uma semente fixa | Que a Lei de Little valha em mercados cripto reais: as variáveis da Fase 1 são proxies, não medidas de fila |
+| O simulador define o tempo de permanência como `W = L / max(lambda, 1e-6)`, então o resíduo dele é só erro de ponto flutuante; o simulador é determinístico para uma semente fixa | Que a Lei de Little valha em mercados cripto reais: as variáveis da Fase 1 são proxies, não medidas de fila |
 | Com o ambiente do lock do commit `ce198b1` (torch 2.12.0), a execução reproduziu o arquivo congelado byte a byte (duas execuções) | Igualdade byte a byte com o lock de hoje (torch 2.16.0) ou em outras plataformas: com o torch 2.16.0 os erros quadráticos e suas razões mudam a partir do sexto algarismo significativo, com os mesmos vencedores |
 | A hipótese escrita no código (D com a menor degradação e o maior índice) não se confirma nesta execução | Que a ideia da LR-BLSTM falhe: é um simulador pequeno, com uma configuração e um critério de recuperação vazio por construção |
 | A coleta da Fase 1 usa por padrão BTC/USDT, barras de 1 minuto, 90 dias de OHLCV e, só com `--with_trades`, 14 dias de negociações (os números são os padrões de `collect_data.py`, repetidos em `configs/data.yaml`) | Qualquer achado de mercado: nenhuma execução da Fase 1 está versionada aqui, e nenhuma foi executada para este README |
@@ -164,8 +164,8 @@ Cada ponto foi conferido executando o código deste repositório; os scripts nã
 Não há selo para o repositório inteiro. O que existe é o contrato de execução: cada pasta de execução traz um `manifest.json` e, quando tem artefatos, um `checksums.sha256`, e o
 resultado congelado é um arquivo com hash registrado.
 
-A proveniência aqui é por execução, não por repositório: os checksums abaixo são tudo o que existe. Na Fase 1, rode `data_summary.py`
-depois da análise exploratória e antes de conferir: a análise escreve no próprio log depois de calcular o hash dele. Três commits da `main` não são assinados (`fd7cebd`, `ff46411`, `1e7d409`, todos anteriores à reescrita do README); não dá para assiná-los sem reescrever o histórico, então ficam como estão.
+A proveniência aqui é por execução, não por repositório: o manifesto registra parâmetros, ambiente e commit, e os checksums cobrem os arquivos. Na Fase 1, rode `data_summary.py`
+depois da análise exploratória e antes de conferir: a análise escreve no próprio log depois de calcular o hash dele.
 
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736
