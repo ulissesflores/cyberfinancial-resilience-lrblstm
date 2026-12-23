@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="0,0004 de diferença no Índice de Resiliência entre C e os outros três, que empatam; 76.136x razão de erro de D, choque sobre calmaria: a menor, pelo maior erro na calmaria; 4/4 modelos com 0 passos de recuperação: o critério vale por construção; 0,471 de erro de calibração (ECE) de D sob choque; LSTM simples (A): 0,288" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="0,0004 de diferença no Índice de Resiliência entre C e os outros três, que empatam; 76.136x razão de erro quadrático de D, choque/calmaria: a menor, pelo maior erro na calmaria; 4/4 modelos com 0 passos de recuperação: o critério vale por construção; 0,471 de erro de calibração (ECE) de D sob choque; LSTM simples (A): 0,288" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 A página de pesquisa citada em [`CITATION.cff`](CITATION.cff) está em português (as páginas dos outros idiomas trazem o título traduzido sobre o texto em

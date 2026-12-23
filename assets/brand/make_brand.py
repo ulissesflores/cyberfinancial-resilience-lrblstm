@@ -442,7 +442,7 @@ SPEC = {
                 "models with 0 recovery steps: the criterion always holds by construction",
                 "calibration error (ECE) of D under shock; plain LSTM (A): {ece_a}",
             ],
-            chart_title="Squared error under shock over calm regime, by model",
+            chart_title="Squared error, shock over calm regime, by model",
             legend="The lowest ratio (D) comes from the highest error in the calm stretch: {cd}, against {ca} for A. Under shock the lowest error is A's: {sa}, against {sd} for D.",
             note="Simulated data, one seed (42), one run; the shocked tail lies outside the calm regime the models were trained on.",
         ),
@@ -452,7 +452,7 @@ SPEC = {
             chips="dados simulados, não de mercado  ·  uma semente  ·  quatro modelos, de A a D",
             cards=[
                 "de diferença no Índice de Resiliência entre {best} e os outros três, que empatam",
-                "razão de erro de D, choque sobre calmaria: a menor, pelo maior erro na calmaria",
+                "razão de erro quadrático de D, choque/calmaria: a menor, pelo maior erro na calmaria",
                 "modelos com 0 passos de recuperação: o critério vale por construção",
                 "de erro de calibração (ECE) de D sob choque; LSTM simples (A): {ece_a}",
             ],
@@ -466,8 +466,8 @@ SPEC = {
             chips="datos simulados, no de mercado  ·  una semilla  ·  cuatro modelos, de A a D",
             cards=[
                 "de diferencia en el Índice de Resiliencia entre {best} y los otros tres, que empatan",
-                "razón de error de D, choque sobre calma: la menor, por el mayor error en calma",
-                "modelos con 0 pasos de recuperación: el criterio siempre se cumple",
+                "razón de error cuadrático de D, choque/calma: la menor, por el mayor error en calma",
+                "modelos con 0 pasos de recuperación: el criterio se cumple por construcción",
                 "de error de calibración (ECE) de D bajo choque; LSTM simple (A): {ece_a}",
             ],
             chart_title="Error cuadrático bajo choque sobre el régimen calmo, por modelo",
@@ -480,7 +480,7 @@ SPEC = {
             chips="dati simulati, non di mercato  ·  un seed  ·  quattro modelli, da A a D",
             cards=[
                 "di scarto nell'Indice di Resilienza tra {best} e gli altri tre, che sono pari",
-                "rapporto d'errore di D, shock su calma: il minore, per il maggior errore in calma",
+                "rapporto tra errori quadratici di D, shock/calma: il minore, per il maggior errore in calma",
                 "modelli con 0 passi di recupero: il criterio vale sempre per costruzione",
                 "di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): {ece_a}",
             ],
@@ -494,8 +494,8 @@ SPEC = {
             chips="נתונים מדומים, לא נתוני שוק  ·  זרע אחד  ·  ארבעה מודלים, A עד D",
             cards=[
                 "הפער במדד החוסן בין {best} לשלושת האחרים, ששווים ביניהם",
-                "יחס השגיאה של D, הלם מול שקט: הנמוך ביותר, בגלל השגיאה הגבוהה ביותר בשקט",
-                "מודלים עם 0 צעדי התאוששות: הקריטריון מתקיים תמיד",
+                "יחס השגיאות הריבועיות של D, הלם/שקט: הנמוך ביותר, בגלל השגיאה הגבוהה בשקט",
+                "מודלים עם 0 צעדי התאוששות: הקריטריון מתקיים תמיד מעצם הבנייה",
                 "שגיאת כיול (ECE) של D תחת הלם; ב-LSTM הרגיל (A): {ece_a}",
             ],
             chart_title="שגיאה ריבועית תחת הלם ביחס למשטר השקט, לפי מודל",

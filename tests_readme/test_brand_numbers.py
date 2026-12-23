@@ -317,7 +317,7 @@ class TestReadmes(unittest.TestCase):
                 self.assertIn(s, texto, f"{nome} lacks {s}")
 
     def test_a_menor_razao_vem_do_maior_erro_na_calmaria(self) -> None:
-        """The chart legend and the text give the errors behind the lowest ratio, from the JSON."""
+        """Each README gives twice each error behind the lowest ratio, read from the JSON."""
         m = json.loads(FROZEN.read_text(encoding="utf-8"))["models"]
         calm = {a: m[a]["mse_calm"] for a in "ABCD"}
         shock = {a: m[a]["mse_shock"] for a in "ABCD"}
@@ -328,7 +328,7 @@ class TestReadmes(unittest.TestCase):
             texto = (RAIZ / nome).read_text(encoding="utf-8")
             for v, casas in ((calm["A"], 1), (calm["D"], 1), (shock["A"], 0), (shock["D"], 0)):
                 n = mb.fmt(v, lang, casas)
-                self.assertEqual(texto.count(n), 2, f"{nome}: {n} in the text and the chart alt")
+                self.assertEqual(texto.count(n), 2, f"{nome}: expected {n} twice")
 
     def test_tabela_de_resultados_tem_cada_numero_no_seu_modelo(self) -> None:
         """Each row of the results table carries the numbers of its own model, in order."""

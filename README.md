@@ -57,7 +57,7 @@ No stress-propagation analysis is implemented.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/chart-en-dark.svg">
-  <img alt="Squared error under shock over calm regime, by model: A  plain LSTM 152,021; B  Bayesian (MC-dropout) 93,441; C  Little penalty 149,850; D  Bayesian + Little penalty 76,136. The lowest ratio (D) comes from the highest error in the calm stretch: 259.7, against 120.4 for A. Under shock the lowest error is A's: 18,298,804, against 19,771,478 for D." src="assets/brand/chart-en-light.svg" width="100%">
+  <img alt="Squared error, shock over calm regime, by model: A  plain LSTM 152,021; B  Bayesian (MC-dropout) 93,441; C  Little penalty 149,850; D  Bayesian + Little penalty 76,136. The lowest ratio (D) comes from the highest error in the calm stretch: 259.7, against 120.4 for A. Under shock the lowest error is A's: 18,298,804, against 19,771,478 for D." src="assets/brand/chart-en-light.svg" width="100%">
 </picture>
 
 ## See it work
