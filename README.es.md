@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="cyberfinancial-resilience-lrblstm: En datos simulados, la LR-BLSTM completa (D) no queda primera, y el error cuadrático de todo modelo crece al menos 76.136x bajo choque." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="cyberfinancial-resilience-lrblstm: En datos simulados, la LR-BLSTM completa (D) empata con la LSTM simple en el Índice de Resiliencia; la hipótesis no se confirma." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
 **Una ley de colas (la Ley de Little), una LSTM bayesiana y un controlador, probados en un simulador: la LR-BLSTM completa no sale por delante, y el repositorio no guarda ningún resultado de datos de mercado.**
@@ -12,7 +12,7 @@
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.18275035-0f766e)](https://doi.org/10.5281/zenodo.18275035)
 ![código: Apache-2.0](https://img.shields.io/badge/c%C3%B3digo-Apache--2.0-0f766e)
 ![texto y figuras: CC BY 4.0](https://img.shields.io/badge/texto-CC--BY--4.0-0f766e)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
+![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-0f766e)
 ![pruebas: 13](https://img.shields.io/badge/tests-13_passing-0f766e)
 ![datos de la ablación: simulados](https://img.shields.io/badge/datos%20de%20la%20ablaci%C3%B3n-simulados-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18558/badge)](https://www.bestpractices.dev/projects/18558)
@@ -20,25 +20,20 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** En el simulador de este repositorio (una cola en la que la Ley de Little se cumple por construcción, precios con difusión y saltos y
-> cuatro choques inyectados), cuatro variantes de LSTM entrenadas en la parte calma de la serie y probadas en el tramo final con choques no se
-> separan en el Índice de Resiliencia: **0,6935** para la LSTM simple (A), para la bayesiana (B) y para la LR-BLSTM completa (D),
-> **0,6938** para la que tiene solo la penalización de Little (C), una diferencia de **0,0004**, con una semilla. La hipótesis escrita en el
-> código (D tiene la menor degradación y el mayor índice) **no se confirma**: D tiene la menor razón de error cuadrático
-> (76.136x frente a 152.021x de A), pero C tiene el mayor índice, y los dos modelos bayesianos quedan peor calibrados bajo choque
-> (ECE 0,490 en B y 0,471 en D, frente a 0,288 en A y 0,288 en C). El tiempo de recuperación es de 0 pasos en los cuatro modelos por
-> construcción, así que el índice es igual al caudal que mantiene cada modelo.
-> La misma repetición con un factor de estrangulamiento constante en el piso (0,2) da el índice de A, B y D (0,6935), y sin ningún estrangulamiento da 0,8990: el índice no premia la resiliencia (véanse Límites conocidos).
+> **Hallazgo.** En el simulador de este repositorio, con una semilla, la LR-BLSTM completa (D) obtiene el mismo Índice de
+> Resiliencia que la LSTM simple (A): **0,6935**. La variante con solo la penalización de Little (C) obtiene 0,6938. La
+> hipótesis escrita en el código, que D tiene la menor degradación y el mayor índice, **no se confirma**. El índice cuenta el
+> trabajo atendido, no la resiliencia: una cola que nunca se estrangula obtiene **0,8990**, por encima de los cuatro modelos.
 
 > [!WARNING]
-> **Datos simulados, una semilla, una ejecución.** La ablación corre en un simulador con la verdad conocida, no en datos de bolsa. La
+> **Datos simulados, una semilla, una ejecución.** La ablación corre en un simulador, no en datos de bolsa. La
 > Fase 1 (API pública REST de Binance, BTC/USDT) es aparte: sus salidas no se versionan (`runs/` se ignora), así que el
 > repositorio no guarda ningún resultado de datos de mercado. Las diferencias en la cuarta cifra decimal del índice no se distinguen del
 > ruido con una sola semilla, y nada de lo que hay aquí dice algo sobre mercados reales.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="0,0004 de diferencia en el Índice de Resiliencia entre C, primero en esa medida, y los otros tres; la hipótesis preveía D; 76.136x de error cuadrático bajo choque sobre régimen calmo en D, el menor; en la LSTM simple (A) es 152.021x; 4/4 modelos con tiempo de recuperación de 0 pasos: el criterio se cumple en cada paso por construcción; 0,471 de error de calibración (ECE) de D bajo choque; la LSTM simple (A) marca 0,288, menor es mejor" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="0,0004 de diferencia en el Índice de Resiliencia entre C y los otros tres, que empatan; 76.136x de error cuadrático bajo choque sobre calma en D; LSTM simple (A): 152.021x; 4/4 modelos con 0 pasos de recuperación: el criterio siempre se cumple; 0,471 de error de calibración (ECE) de D bajo choque; LSTM simple (A): 0,288" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 La página de investigación citada en [`CITATION.cff`](CITATION.cff) está en portugués (las páginas de los otros idiomas llevan el título traducido sobre el texto en
@@ -54,11 +49,11 @@ imprimen. No hay ningún análisis de propagación de estrés implementado.
 
 1. **Una ablación refutable, con su respuesta registrada.** Cuatro modelos que difieren en dos interruptores (inferencia "bayesiana" por MC-dropout y una
    penalización de la Ley de Little en la pérdida) se entrenan en el régimen calmo y se evalúan en un tramo final con choques, y se puntúan por razón de error cuadrático, error de calibración y un
-   Índice de Resiliencia en lazo cerrado. La ejecución está congelada en [`results/ablation-seed42.json`](results/ablation-seed42.json) y
+   Índice de Resiliencia calculado en una repetición de la cola. La ejecución está congelada en [`results/ablation-seed42.json`](results/ablation-seed42.json) y
    `train_lr_blstm.py` imprime `Thesis confirmed: False`.
 2. **Métricas que se pueden auditar, y dos que no discriminan.** El criterio de tiempo de recuperación se cumple en cada paso por construcción (el
    tiempo de permanencia se define como L / lambda), así que el índice se reduce al caudal mantenido. Decirlo forma parte del resultado.
-3. **Un contrato de ejecución.** Cada carpeta de ejecución tiene un `manifest.json`; la recopilación, el análisis exploratorio y la ablación escriben `checksums.sha256` (SHA-256) a su lado. Las pruebas fijan el determinismo del simulador y las
+3. **Un contrato de ejecución.** Cada carpeta de ejecución tiene un `manifest.json`; la recopilación, el análisis exploratorio y la ablación escriben `checksums.sha256` (SHA-256) a su lado. Las pruebas comprueban el determinismo del simulador y las
    sumas de verificación de una ejecución de la ablación.
 
 <picture>
@@ -80,11 +75,11 @@ imprimen. No hay ningún análisis de propagación de estrés implementado.
 | | |
 |---|---|
 | Pregunta | ¿Una LSTM bayesiana regularizada por la Ley de Little mantiene una cola más resiliente bajo choque que la LSTM simple? |
-| Fase 1 (código) | API pública REST de Binance, BTC/USDT, barras de 1 minuto de OHLCV durante 90 días y, solo con `--with_trades`, operaciones durante 14 días (tope de 200.000), recopiladas bajo demanda en `runs/<RUN_ID>/` |
+| Fase 1 (código) | API pública REST de Binance, BTC/USDT, barras de 1 minuto de OHLCV durante 90 días y, solo con `--with_trades`, operaciones durante 14 días (se detiene tras el lote que supera 200.000), recopiladas bajo demanda en `runs/<RUN_ID>/` |
 | Fase 2 (resultado congelado) | simulador de 6.000 pasos, cuatro modelos (A a D), 12 épocas, ventana de 48 pasos, 30 muestras de dropout en la inferencia, peso de la penalización de Little 0,5, semilla 42 |
 | Datos de mercado en el repositorio | ninguno |
 | Pruebas | 13 (`pytest -q tests`), más las pruebas del README en `tests_readme/` |
-| Entorno | Python 3.11 o superior; el conjunto completo es `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
+| Entorno | Python 3.12 o superior para el conjunto completo, `requirements.lock.txt` (torch 2.16.0, NumPy 2.1.3) |
 
 ## Inicio rápido
 
@@ -107,7 +102,8 @@ Salida esperada (el identificador de la ejecución es su hora UTC):
 Compare con el resultado congelado y ejecute las pruebas:
 
 ```bash
-diff runs/<RUN_ID>/results.json results/ablation-seed42.json   # lists the squared-error numbers that move (see below)
+RUN_ID="paste-the-run-id"   # el identificador que imprimió el entrenamiento
+diff "runs/$RUN_ID/results.json" results/ablation-seed42.json   # lista los errores cuadráticos que cambian (véase abajo)
 .venv/bin/python -m pytest -q tests                     # 13 pruebas
 .venv/bin/python -I -m unittest discover -s tests_readme   # los números del README
 ```
@@ -120,7 +116,8 @@ no imprimir nada; en otras plataformas, espere también ese tipo de diferencia. 
 ## Resultados
 
 Ejecución congelada (semilla 42, 6.000 pasos, los choques están en el último tercio de la serie). Razón de error cuadrático = error cuadrático medio en el tramo final con choques dividido por
-el mismo error en un tramo calmo que está dentro de las ventanas de entrenamiento (no está reservado); ECE = error de calibración esperado bajo choque (0 es perfecto); el Índice de Resiliencia es el
+el mismo error en un tramo calmo que está dentro de las ventanas de entrenamiento (no está reservado). Ambos se miden contra el tiempo de permanencia
+observado, que incluye ruido añadido a propósito en 500 de los 1.984 pasos evaluados del tramo final con choques; ECE = error de calibración esperado bajo choque (0 es perfecto); el Índice de Resiliencia es el
 caudal mantenido dividido por uno más el tiempo de recuperación sobre un horizonte de referencia, y el tiempo de recuperación es de 0 pasos en los cuatro modelos.
 
 | Modelo | Bayesiano (MC-dropout) | Penalización de Little | Razón de error cuadrático | ECE bajo choque | Índice de Resiliencia |
@@ -132,8 +129,8 @@ caudal mantenido dividido por uno más el tiempo de recuperación sobre un horiz
 
 Las razones son enormes por un motivo que está en el simulador, no en los modelos: en el régimen calmo el tiempo de permanencia simulado tiene un pico de 36,18 pasos,
 mientras que en el tramo final con choques promedia 4.136 pasos y la cola de espera aún tiene 206.022 elementos en el último paso, porque una ráfaga de llegadas
-deja un atraso que la tasa de servicio no consigue vaciar antes de que acabe la serie. Las razones dicen cuán lejos del rango de entrenamiento fue lanzado cada modelo, no
-qué tan bien pronostica. Lea la tabla como "los brazos no se separan en el índice; D degrada menos; los brazos bayesianos quedan peor calibrados", en este
+deja un atraso que la tasa de servicio no consigue vaciar antes de que acabe la serie. Cada razón depende también del
+error de entrenamiento de ese modelo en el tramo calmo, así que una razón menor no es un pronóstico mejor. Lea la tabla como "A, B y D empatan en el índice y C queda 0,0004 por encima; D tiene la menor razón; los dos brazos bayesianos tienen el ECE más alto", en este
 simulador y con esta semilla.
 
 En valores absolutos, el error cuadrático en el tramo final con choques es el menor en A (18.298.804) y el de D es 19.771.478; D solo gana en la razón.
@@ -142,7 +139,7 @@ En valores absolutos, el error cuadrático en el tramo final con choques es el m
 
 Cada punto se comprobó ejecutando el código de este repositorio; los scripts no se editan aquí.
 
-1. **El tramo calmo del denominador no está reservado.** Las ventanas de entrenamiento van de 0 a 3.571 y el tramo calmo se evalúa de 2.678 a 3.571 (`calm_eval` y `train_end` en `scripts/train_lr_blstm.py`): 893 ventanas se usan para entrenar y para evaluar, así que cada razón divide un error de choque por un error de entrenamiento.
+1. **El tramo calmo del denominador no está reservado.** Las ventanas de entrenamiento son [0, 3.571) y el tramo calmo es [2.678, 3.571) (`calm_eval` y `train_end` en `scripts/train_lr_blstm.py`): 893 ventanas se usan para entrenar y para evaluar, así que cada razón divide un error de choque por un error de entrenamiento.
 2. **La normalización ve los choques.** Las medias y desviaciones típicas de las variables y del objetivo se calculan sobre toda la serie, tramo final con choques incluido, antes de la división (`build_dataset` en `scripts/models.py`); la escala del objetivo es cientos de veces la de la parte calma.
 3. **A y C usan una incertidumbre distinta de la de B y D.** Los brazos no bayesianos reciben una desviación típica predictiva fija, la mitad de la del objetivo sobre toda la serie; B y D usan MC-dropout. La comparación de ECE compara dos construcciones, no solo "bayesiano o no".
 4. **El controlador es una repetición, no un lazo de realimentación.** El estrangulamiento se calcula con predicciones hechas antes de resimular la cola; las predicciones del tramo final con choques se refieren a los pasos 4.016 en adelante, mientras que la repetición empieza en el paso 4.000, y la cola repetida empieza vacía.
@@ -150,13 +147,14 @@ Cada punto se comprobó ejecutando el código de este repositorio; los scripts n
 6. **La prueba de la hipótesis es más laxa que la hipótesis.** `thesis_confirmed` es verdadero cuando D tiene el mejor índice y la menor degradación es de C o D (`scripts/train_lr_blstm.py`); aquí es falso de cualquier modo.
 7. **`--epochs` se registra, pero no se aplica.** El entrenamiento siempre usa su valor por defecto de 12 épocas; aquí el valor por defecto coincide.
 8. **Una inicialización por brazo.** La semilla de entrenamiento de un brazo es la semilla de la ejecución más el código de su letra, así que una ejecución no separa los dos interruptores del ruido de inicialización.
+9. **El objetivo evaluado se corrompe a propósito.** Los errores cuadráticos y el ECE comparan las predicciones con el tiempo de permanencia observado (`obs_W`). El choque adversarial lo multiplica por ruido aleatorio en 500 de los 1.984 pasos evaluados, así que parte de cada error es ruido que ningún modelo podría predecir.
 
 ## Qué se afirma y qué no
 
-| Afirmado (y probado) | No afirmado |
+| Afirmado | No afirmado |
 |---|---|
-| Los números de [`results/ablation-seed42.json`](results/ablation-seed42.json) son los que imprimen las imágenes y los cinco README; las pruebas los fijan | Que valgan para otra semilla, otro calendario de choques o mercados reales: una semilla, una ejecución |
-| En el régimen calmo el simulador cumple la Ley de Little por construcción; el simulador es determinista para una semilla fija | Que la Ley de Little valga en mercados cripto reales: las variables de la Fase 1 son proxies, no medidas de cola |
+| Los números de [`results/ablation-seed42.json`](results/ablation-seed42.json) son los que imprimen las imágenes y los cinco README; las pruebas comprueban la tabla de resultados, las imágenes y la paridad de los cinco archivos | Que valgan para otra semilla, otro calendario de choques o mercados reales: una semilla, una ejecución |
+| El simulador define el tiempo de permanencia como W = L / lambda en cada paso, así que su residuo es cero por construcción; el simulador es determinista para una semilla fija | Que la Ley de Little valga en mercados cripto reales: las variables de la Fase 1 son proxies, no medidas de cola |
 | Con el entorno del lock del commit `ce198b1` (torch 2.12.0), la ejecución reprodujo el archivo congelado byte a byte (dos ejecuciones) | Igualdad byte a byte con el lock de hoy (torch 2.16.0) o en otras plataformas: con torch 2.16.0 los errores cuadráticos y sus razones cambian a partir de la sexta cifra significativa, con los mismos ganadores |
 | La hipótesis escrita en el código (D con la menor degradación y el mayor índice) no se confirma en esta ejecución | Que la idea de la LR-BLSTM falle: es un simulador pequeño, con una configuración y un criterio de recuperación vacío por construcción |
 | La recopilación de la Fase 1 usa por defecto BTC/USDT, barras de 1 minuto, 90 días de OHLCV y, solo con `--with_trades`, 14 días de operaciones (los números son los valores por defecto de `collect_data.py`, repetidos en `configs/data.yaml`) | Cualquier hallazgo de mercado: aquí no hay ninguna ejecución de la Fase 1 versionada, y no se ejecutó ninguna para este README |
@@ -166,11 +164,12 @@ Cada punto se comprobó ejecutando el código de este repositorio; los scripts n
 No hay un sello para todo el repositorio. Lo que existe es el contrato de ejecución: cada carpeta de ejecución lleva un `manifest.json` y, cuando tiene artefactos, un `checksums.sha256`, y el
 resultado congelado es un archivo con hash registrado.
 
-La procedencia aquí es por ejecución, no por repositorio: las sumas de verificación de abajo son todo lo que hay. Tres commits de `main` no están firmados (`fd7cebd`, `ff46411`, `1e7d409`, todos anteriores a la reescritura del README); no se pueden firmar sin reescribir el historial, así que se quedan como están.
+La procedencia aquí es por ejecución, no por repositorio: las sumas de verificación de abajo son todo lo que hay. En la Fase 1, ejecute
+`data_summary.py` después del análisis exploratorio y antes de comprobar: el análisis escribe en su registro después de calcular el hash. Tres commits de `main` no están firmados (`fd7cebd`, `ff46411`, `1e7d409`, todos anteriores a la reescritura del README); no se pueden firmar sin reescribir el historial, así que se quedan como están.
 
 ```bash
 shasum -a 256 results/ablation-seed42.json    # e1da23bcec6cd9c45dec8675a42fa3edf1cac310c4891bac302bf8f30ee9f736
-cd runs/<RUN_ID> && shasum -a 256 -c checksums.sha256
+(cd "runs/$RUN_ID" && shasum -a 256 -c checksums.sha256)
 ```
 
 El DOI archiva la versión `v0.1.1` (31 archivos: el pipeline de la Fase 1, sin simulador, modelos ni pruebas). El simulador, los modelos, el controlador y la
@@ -205,7 +204,8 @@ términos de los datos de mercado.
 
 **Carlos Ulisses Flores**, Codex Hash Research Laboratory
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com) ·
+[Página de este repositorio](https://ulissesflores.com/es/repositorios/cyberfinancial-resilience-lrblstm)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
 
 ## Cómo citar

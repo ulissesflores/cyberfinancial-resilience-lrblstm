@@ -14,5 +14,5 @@ Show
 Type "python -I -m unittest discover -s tests_readme" Sleep 500ms Enter
 Sleep 4s
 Type "clear" Enter
-Type "python -m pytest -q tests --disable-warnings -p no:cacheprovider" Sleep 500ms Enter
+Type "python -m pytest -q tests --color=no --disable-warnings -p no:cacheprovider" Sleep 500ms Enter
 Sleep 14s

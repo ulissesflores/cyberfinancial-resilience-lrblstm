@@ -22,9 +22,11 @@ def test_end_to_end_quick_run(tmp_path, monkeypatch) -> None:
     checksums = run_dir / "checksums.sha256"
     assert checksums.exists()
 
-    # Every checksum line must match the artifact on disk.
-    for line in checksums.read_text().strip().splitlines():
-        digest, rel = line.split("  ", 1)
+    # Every artifact of the run is listed, and every line matches the file on disk.
+    lines = [line.split("  ", 1) for line in checksums.read_text().strip().splitlines()]
+    on_disk = {p.relative_to(run_dir).as_posix() for p in run_dir.rglob("*") if p.is_file()}
+    assert {rel for _, rel in lines} == on_disk - {"checksums.sha256"}
+    for digest, rel in lines:
         assert sha256_file(run_dir / rel) == digest, rel
 
     # All four arms are present with a resilience index.
