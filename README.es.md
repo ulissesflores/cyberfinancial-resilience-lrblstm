@@ -75,7 +75,7 @@ imprimen. No hay ningún análisis de propagación de estrés implementado.
 | | |
 |---|---|
 | Pregunta | ¿Una LSTM bayesiana regularizada por la Ley de Little mantiene una cola más resiliente bajo choque que la LSTM simple? |
-| Fase 1 (código) | API pública REST de Binance, BTC/USDT, barras OHLCV de un minuto durante 90 días y, solo con `--with_trades`, operaciones durante 14 días (`--max_trades`, por defecto: 200.000) , recopiladas bajo demanda en `runs/<RUN_ID>/` |
+| Fase 1 (código) | API pública REST de Binance, BTC/USDT, barras OHLCV de un minuto durante 90 días y, solo con `--with_trades`, hasta 14 días de operaciones (`--max_trades`, por defecto: 200.000), recopiladas bajo demanda en `runs/<RUN_ID>/` |
 | Fase 2 (resultado congelado) | simulador de 6.000 pasos, cuatro modelos (A a D), 12 épocas, ventana de 48 pasos, 30 muestras de dropout en la inferencia, peso de la penalización de Little 0,5, semilla 42 |
 | Datos de mercado en el repositorio | ninguno |
 | Pruebas | 13 (`pytest -q tests`), más las pruebas del README en `tests_readme/` |

@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x rapporto errori quadratici di D, shock su calma; LSTM semplice (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x rapporto tra gli errori quadratici di D, shock/calma; LSTM (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 La pagina di ricerca citata in [`CITATION.cff`](CITATION.cff) è in portoghese (le pagine delle altre lingue portano il titolo tradotto sopra il testo in
@@ -75,7 +75,7 @@ riportano. Non è implementata alcuna analisi di propagazione dello stress.
 | | |
 |---|---|
 | Domanda | Una LSTM bayesiana regolarizzata dalla legge di Little mantiene una coda più resiliente sotto shock rispetto alla LSTM semplice? |
-| Fase 1 (codice) | API pubblica REST di Binance, BTC/USDT, barre OHLCV da un minuto per 90 giorni e, solo con `--with_trades`, transazioni per 14 giorni (`--max_trades`, predefinito: 200.000) , raccolte su richiesta in `runs/<RUN_ID>/` |
+| Fase 1 (codice) | API pubblica REST di Binance, BTC/USDT, barre OHLCV da un minuto per 90 giorni e, solo con `--with_trades`, fino a 14 giorni di transazioni (`--max_trades`, predefinito: 200.000), raccolte su richiesta in `runs/<RUN_ID>/` |
 | Fase 2 (risultato congelato) | simulatore di 6.000 passi, quattro modelli (da A a D), 12 epoche, finestra di 48 passi, 30 campioni di dropout in inferenza, peso della penalità di Little 0,5, seed 42 |
 | Dati di mercato nel repository | nessuno |
 | Test | 13 (`pytest -q tests`), più i test del README in `tests_readme/` |

@@ -479,7 +479,7 @@ SPEC = {
             chips="dati simulati, non di mercato  ·  un seed  ·  quattro modelli, da A a D",
             cards=[
                 "di scarto nell'Indice di Resilienza tra {best} e gli altri tre, che sono pari",
-                "rapporto errori quadratici di D, shock su calma; LSTM semplice (A): {deg_a}x",
+                "rapporto tra gli errori quadratici di D, shock/calma; LSTM (A): {deg_a}x",
                 "modelli con 0 passi di recupero: il criterio vale sempre per costruzione",
                 "di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): {ece_a}",
             ],

@@ -74,7 +74,7 @@ No stress-propagation analysis is implemented.
 | | |
 |---|---|
 | Question | Does a Bayesian LSTM regularised by Little's Law keep a queue more resilient under shock than the plain LSTM? |
-| Phase 1 (code) | Binance public REST, BTC/USDT, one-minute OHLCV for 90 days and, only with `--with_trades`, trades for 14 days (`--max_trades`, default: 200,000) , collected on demand into `runs/<RUN_ID>/` |
+| Phase 1 (code) | Binance public REST, BTC/USDT, one-minute OHLCV for 90 days and, only with `--with_trades`, up to 14 days of trades (`--max_trades`, default: 200,000), collected on demand into `runs/<RUN_ID>/` |
 | Phase 2 (frozen result) | simulator of 6,000 steps, four models (A to D), 12 epochs, window of 48 steps, 30 dropout samples at inference, Little penalty weight 0.5, seed 42 |
 | Market data in the repository | none |
 | Tests | 13 (`pytest -q tests`), plus the README tests in `tests_readme/` |

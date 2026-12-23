@@ -75,7 +75,7 @@ imprimem. Nenhuma análise de propagação de estresse está implementada.
 | | |
 |---|---|
 | Pergunta | Uma LSTM bayesiana regularizada pela Lei de Little mantém uma fila mais resiliente sob choque do que a LSTM simples? |
-| Fase 1 (código) | API pública REST da Binance, BTC/USDT, barras OHLCV de um minuto por 90 dias e, só com `--with_trades`, negociações por 14 dias (`--max_trades`, padrão: 200.000) , coletadas sob demanda em `runs/<RUN_ID>/` |
+| Fase 1 (código) | API pública REST da Binance, BTC/USDT, barras OHLCV de um minuto por 90 dias e, só com `--with_trades`, até 14 dias de negociações (`--max_trades`, padrão: 200.000), coletadas sob demanda em `runs/<RUN_ID>/` |
 | Fase 2 (resultado congelado) | simulador de 6.000 passos, quatro modelos (A a D), 12 épocas, janela de 48 passos, 30 amostras de dropout na inferência, peso da penalidade de Little 0,5, semente 42 |
 | Dados de mercado no repositório | nenhum |
 | Testes | 13 (`pytest -q tests`), mais os testes do README em `tests_readme/` |
