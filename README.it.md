@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x rapporto tra gli errori di D, shock su calma; LSTM semplice (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="0,0004 di scarto nell'Indice di Resilienza tra C e gli altri tre, che sono pari; 76.136x rapporto errori quadratici di D, shock su calma; LSTM semplice (A): 152.021x; 4/4 modelli con 0 passi di recupero: il criterio vale sempre per costruzione; 0,471 di errore di calibrazione (ECE) di D sotto shock; LSTM semplice (A): 0,288" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 La pagina di ricerca citata in [`CITATION.cff`](CITATION.cff) è in portoghese (le pagine delle altre lingue portano il titolo tradotto sopra il testo in
@@ -75,7 +75,7 @@ riportano. Non è implementata alcuna analisi di propagazione dello stress.
 | | |
 |---|---|
 | Domanda | Una LSTM bayesiana regolarizzata dalla legge di Little mantiene una coda più resiliente sotto shock rispetto alla LSTM semplice? |
-| Fase 1 (codice) | API pubblica REST di Binance, BTC/USDT, barre da un minuto di OHLCV per 90 giorni e, solo con `--with_trades`, transazioni per 14 giorni (si ferma dopo il lotto che raggiunge 200.000), raccolte su richiesta in `runs/<RUN_ID>/` |
+| Fase 1 (codice) | API pubblica REST di Binance, BTC/USDT, barre OHLCV da un minuto per 90 giorni e, solo con `--with_trades`, transazioni per 14 giorni (`--max_trades`, predefinito: 200.000) , raccolte su richiesta in `runs/<RUN_ID>/` |
 | Fase 2 (risultato congelato) | simulatore di 6.000 passi, quattro modelli (da A a D), 12 epoche, finestra di 48 passi, 30 campioni di dropout in inferenza, peso della penalità di Little 0,5, seed 42 |
 | Dati di mercato nel repository | nessuno |
 | Test | 13 (`pytest -q tests`), più i test del README in `tests_readme/` |
@@ -157,14 +157,14 @@ Ogni punto è stato verificato eseguendo il codice di questo repository; gli scr
 | Il simulatore definisce il tempo di permanenza come `W = L / max(lambda, 1e-6)`, quindi, con i parametri predefiniti, il suo residuo è solo errore in virgola mobile; il simulatore è deterministico per un seed fisso | Che la legge di Little valga nei mercati cripto reali: le variabili della Fase 1 sono proxy, non misure di coda |
 | Con l'ambiente del lock del commit `ce198b1` (torch 2.12.0) l'esecuzione ha riprodotto il file congelato byte per byte (due esecuzioni) | L'uguaglianza byte per byte con il lock di oggi (torch 2.16.0) o su altre piattaforme: con torch 2.16.0 gli errori quadratici e i loro rapporti cambiano dalla sesta cifra significativa, con gli stessi vincitori |
 | L'ipotesi scritta nel codice (D con il degrado minore e l'indice maggiore) non è confermata in questa esecuzione | Che l'idea della LR-BLSTM fallisca: è un piccolo simulatore, con una configurazione e un criterio di recupero vuoto per costruzione |
-| La raccolta della Fase 1 usa per impostazione predefinita BTC/USDT, barre da un minuto, 90 giorni di OHLCV e, solo con `--with_trades`, 14 giorni di transazioni (i numeri sono i valori predefiniti di `collect_data.py`, ripetuti in `configs/data.yaml`) | Qualsiasi risultato di mercato: qui non è versionata alcuna esecuzione della Fase 1, e nessuna è stata eseguita per questo README |
+| La raccolta della Fase 1 usa per impostazione predefinita BTC/USDT, barre da un minuto, 90 giorni di OHLCV e, solo con `--with_trades`, 14 giorni di transazioni (i numeri sono i valori predefiniti di `collect_data.py`, ripetuti in `configs/data.yaml`) | Qualsiasi risultato di mercato: qui non è versionata alcuna esecuzione della Fase 1 |
 
 ## Integrità
 
 Non esiste un sigillo per l'intero repository. Esiste il contratto di esecuzione: ogni cartella di esecuzione contiene un `manifest.json` e, quando ha artefatti, un `checksums.sha256`, e il
 risultato congelato è un solo file con impronta registrata.
 
-La provenienza qui è per esecuzione, non per repository: il manifesto registra parametri, ambiente e, quando Git è disponibile, il commit, e i checksum coprono i file. Nella Fase 1, esegui `data_summary.py`
+La provenienza qui è per esecuzione, non per repository: il manifesto registra parametri e ambiente, e i checksum coprono i file. Nella Fase 1, esegui `data_summary.py`
 dopo l'analisi esplorativa e prima di verificare: l'analisi scrive nel proprio log dopo averne calcolato l'impronta.
 
 ```bash

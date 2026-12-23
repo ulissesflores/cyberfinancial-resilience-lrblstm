@@ -75,7 +75,7 @@ imprimen. No hay ningún análisis de propagación de estrés implementado.
 | | |
 |---|---|
 | Pregunta | ¿Una LSTM bayesiana regularizada por la Ley de Little mantiene una cola más resiliente bajo choque que la LSTM simple? |
-| Fase 1 (código) | API pública REST de Binance, BTC/USDT, barras de un minuto de OHLCV durante 90 días y, solo con `--with_trades`, operaciones durante 14 días (se detiene tras el lote que alcanza 200.000), recopiladas bajo demanda en `runs/<RUN_ID>/` |
+| Fase 1 (código) | API pública REST de Binance, BTC/USDT, barras OHLCV de un minuto durante 90 días y, solo con `--with_trades`, operaciones durante 14 días (`--max_trades`, por defecto: 200.000) , recopiladas bajo demanda en `runs/<RUN_ID>/` |
 | Fase 2 (resultado congelado) | simulador de 6.000 pasos, cuatro modelos (A a D), 12 épocas, ventana de 48 pasos, 30 muestras de dropout en la inferencia, peso de la penalización de Little 0,5, semilla 42 |
 | Datos de mercado en el repositorio | ninguno |
 | Pruebas | 13 (`pytest -q tests`), más las pruebas del README en `tests_readme/` |
@@ -157,14 +157,14 @@ Cada punto se comprobó ejecutando el código de este repositorio; los scripts n
 | El simulador define el tiempo de permanencia como `W = L / max(lambda, 1e-6)`, así que, con los parámetros por defecto, su residuo es solo error de coma flotante; el simulador es determinista para una semilla fija | Que la Ley de Little valga en mercados cripto reales: las variables de la Fase 1 son proxies, no medidas de cola |
 | Con el entorno del lock del commit `ce198b1` (torch 2.12.0), la ejecución reprodujo el archivo congelado byte a byte (dos ejecuciones) | Igualdad byte a byte con el lock de hoy (torch 2.16.0) o en otras plataformas: con torch 2.16.0 los errores cuadráticos y sus razones cambian a partir de la sexta cifra significativa, con los mismos ganadores |
 | La hipótesis escrita en el código (D con la menor degradación y el mayor índice) no se confirma en esta ejecución | Que la idea de la LR-BLSTM falle: es un simulador pequeño, con una configuración y un criterio de recuperación vacío por construcción |
-| La recopilación de la Fase 1 usa por defecto BTC/USDT, barras de un minuto, 90 días de OHLCV y, solo con `--with_trades`, 14 días de operaciones (los números son los valores por defecto de `collect_data.py`, repetidos en `configs/data.yaml`) | Cualquier hallazgo de mercado: aquí no hay ninguna ejecución de la Fase 1 versionada, y no se ejecutó ninguna para este README |
+| La recopilación de la Fase 1 usa por defecto BTC/USDT, barras de un minuto, 90 días de OHLCV y, solo con `--with_trades`, 14 días de operaciones (los números son los valores por defecto de `collect_data.py`, repetidos en `configs/data.yaml`) | Cualquier hallazgo de mercado: aquí no hay ninguna ejecución de la Fase 1 versionada |
 
 ## Integridad
 
 No hay un sello para todo el repositorio. Lo que existe es el contrato de ejecución: cada carpeta de ejecución lleva un `manifest.json` y, cuando tiene artefactos, un `checksums.sha256`, y el
 resultado congelado es un archivo con hash registrado.
 
-La procedencia aquí es por ejecución, no por repositorio: el manifiesto registra parámetros, entorno y, cuando hay Git, el commit, y las sumas de verificación cubren los archivos. En la Fase 1, ejecute
+La procedencia aquí es por ejecución, no por repositorio: el manifiesto registra parámetros y entorno, y las sumas de verificación cubren los archivos. En la Fase 1, ejecute
 `data_summary.py` después del análisis exploratorio y antes de comprobar: el análisis escribe en su registro después de calcular el hash.
 
 ```bash

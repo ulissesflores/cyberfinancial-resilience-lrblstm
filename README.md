@@ -74,7 +74,7 @@ No stress-propagation analysis is implemented.
 | | |
 |---|---|
 | Question | Does a Bayesian LSTM regularised by Little's Law keep a queue more resilient under shock than the plain LSTM? |
-| Phase 1 (code) | Binance public REST, BTC/USDT, one-minute OHLCV for 90 days and, only with `--with_trades`, trades for 14 days (it stops after the batch that reaches 200,000), collected on demand into `runs/<RUN_ID>/` |
+| Phase 1 (code) | Binance public REST, BTC/USDT, one-minute OHLCV for 90 days and, only with `--with_trades`, trades for 14 days (`--max_trades`, default: 200,000) , collected on demand into `runs/<RUN_ID>/` |
 | Phase 2 (frozen result) | simulator of 6,000 steps, four models (A to D), 12 epochs, window of 48 steps, 30 dropout samples at inference, Little penalty weight 0.5, seed 42 |
 | Market data in the repository | none |
 | Tests | 13 (`pytest -q tests`), plus the README tests in `tests_readme/` |
@@ -156,14 +156,14 @@ Each point was checked by running the code of this repository; the scripts are n
 | The simulator defines the lead time as `W = L / max(lambda, 1e-6)`, so with the default parameters its residual is only floating-point error; the simulator is deterministic for a fixed seed | That Little's Law holds in real crypto markets: the Phase 1 variables are proxies, not queue measurements |
 | With the environment of the lock at commit `ce198b1` (torch 2.12.0) the run reproduced the frozen file byte for byte (two runs) | Byte equality with today's lock (torch 2.16.0) or on other platforms: with torch 2.16.0 the squared errors and their ratios change from the sixth significant figure, with the same winners |
 | The hypothesis written in the code (D lowest degradation and highest index) is not confirmed on this run | That the LR-BLSTM idea fails: this is a small simulator with one configuration and a recovery criterion that is vacuous by construction |
-| The Phase 1 collection defaults to BTC/USDT, one-minute bars, 90 days of OHLCV and, only with `--with_trades`, 14 days of trades (the numbers are the defaults of `collect_data.py`, repeated in `configs/data.yaml`) | Any market finding: no Phase 1 run is versioned here, and none was run for this README |
+| The Phase 1 collection defaults to BTC/USDT, one-minute bars, 90 days of OHLCV and, only with `--with_trades`, 14 days of trades (the numbers are the defaults of `collect_data.py`, repeated in `configs/data.yaml`) | Any market finding: no Phase 1 run is versioned here |
 
 ## Integrity
 
 There is no repository-wide seal. What exists is the run contract: each run directory carries a `manifest.json` and, once it holds artifacts, a `checksums.sha256`, and the
 frozen result is one file with a recorded digest.
 
-Provenance here is by run, not by repository: the manifest records parameters, environment and, when Git is available, the commit, and the checksums cover the files. In Phase 1, run `data_summary.py` after the
+Provenance here is by run, not by repository: the manifest records parameters and environment, and the checksums cover the files. In Phase 1, run `data_summary.py` after the
 exploratory analysis and before checking: the analysis writes to its log after hashing it.
 
 ```bash
