@@ -442,7 +442,7 @@ SPEC = {
                 "models with 0 recovery steps: the criterion always holds by construction",
                 "calibration error (ECE) of D under shock; plain LSTM (A): {ece_a}",
             ],
-            chart_title="Squared error, shock over calm regime, by model",
+            chart_title="Squared-error ratio (shock/calm), by model",
             legend="The lowest ratio (D) comes from the highest error in the calm stretch: {cd}, against {ca} for A. Under shock the lowest error is A's: {sa}, against {sd} for D.",
             note="Simulated data, one seed (42), one run; the shocked tail lies outside the calm regime the models were trained on.",
         ),
@@ -494,7 +494,7 @@ SPEC = {
             chips="נתונים מדומים, לא נתוני שוק  ·  זרע אחד  ·  ארבעה מודלים, A עד D",
             cards=[
                 "הפער במדד החוסן בין {best} לשלושת האחרים, ששווים ביניהם",
-                "יחס השגיאות הריבועיות של D, הלם/שקט: הנמוך ביותר, בגלל השגיאה הגבוהה בשקט",
+                "יחס שגיאות ריבועיות של D, הלם/שקט: הנמוך, בגלל השגיאה הגבוהה ביותר בשקט",
                 "מודלים עם 0 צעדי התאוששות: הקריטריון מתקיים תמיד מעצם הבנייה",
                 "שגיאת כיול (ECE) של D תחת הלם; ב-LSTM הרגיל (A): {ece_a}",
             ],

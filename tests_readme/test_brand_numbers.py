@@ -317,7 +317,7 @@ class TestReadmes(unittest.TestCase):
                 self.assertIn(s, texto, f"{nome} lacks {s}")
 
     def test_a_menor_razao_vem_do_maior_erro_na_calmaria(self) -> None:
-        """Each README gives twice each error behind the lowest ratio, read from the JSON."""
+        """Each README lists each JSON error value of A and D twice."""
         m = json.loads(FROZEN.read_text(encoding="utf-8"))["models"]
         calm = {a: m[a]["mse_calm"] for a in "ABCD"}
         shock = {a: m[a]["mse_shock"] for a in "ABCD"}
